@@ -22,11 +22,6 @@ export declare class FileCodeEditor extends LitElement {
     private view?;
     private userScrolledUp;
     /**
-     * Überwacht das Scrollverhalten im Editor und merkt sich in `userScrolledUp`,
-     * ob der Benutzer weiter als 80 px vom unteren Rand entfernt ist.
-     */
-    private handleScroll;
-    /**
      * Initialisiert den CodeMirror-Editor nach dem ersten Rendern, bindet den Scroll-Listener
      * und springt bei aktiviertem `autoScroll` verzögert ans Dokumentende.
      */
@@ -66,6 +61,11 @@ export declare class FileCodeEditor extends LitElement {
      * @returns Der aktuelle Dokumentinhalt aus CodeMirror oder als Fallback der Wert von `fileContent`.
      */
     getContent(): string;
+    /**
+     * Überwacht das Scrollverhalten im Editor und merkt sich in `userScrolledUp`,
+     * ob der Benutzer weiter als 80 px vom unteren Rand entfernt ist.
+     */
+    private handleScroll;
     /**
      * Erzeugt die CodeMirror-Instanz mit Basis-Setup, Zeilenumbruch, Änderungs-Listener für
      * `"content-change"` sowie optionalem Schreibschutz und hängt sie in `editorContainer` ein.
