@@ -27,12 +27,28 @@ export declare class FileCodeEditor extends LitElement {
      */
     private handleScroll;
     /**
+     * Initialisiert den CodeMirror-Editor nach dem ersten Rendern, bindet den Scroll-Listener
+     * und springt bei aktiviertem `autoScroll` verzögert ans Dokumentende.
+     */
+    protected firstUpdated(): void;
+    /**
      * Überträgt Änderungen an `fileContent` in das bestehende CodeMirror-Dokument und scrollt
      * bei aktiviertem `autoScroll` ans Ende, sofern der Benutzer nicht manuell hochgescrollt hat.
      *
      * @param changedProperties Übersicht der seit dem letzten Render-Durchlauf geänderten Eigenschaften.
      */
     updated(changedProperties: PropertyValues): void;
+    /**
+     * Entfernt den Scroll-Listener und zerstört die CodeMirror-Instanz beim Aushängen aus dem DOM.
+     */
+    disconnectedCallback(): void;
+    /**
+     * Rendert den äußeren Rahmen des Editors inklusive optionaler Kopfzeile (`label`) und
+     * Ziel-Container für CodeMirror.
+     *
+     * @returns Das gerenderte Lit-HTML-Template des Datei-Editors.
+     */
+    render(): import('lit-html').TemplateResult<1>;
     /**
      * Prüft, ob sich der sichtbare Scrollbereich nahe am unteren Ende des Dokuments befindet.
      *
@@ -45,27 +61,11 @@ export declare class FileCodeEditor extends LitElement {
      */
     scrollToBottom(): void;
     /**
-     * Entfernt den Scroll-Listener und zerstört die CodeMirror-Instanz beim Aushängen aus dem DOM.
-     */
-    disconnectedCallback(): void;
-    /**
      * Liest den aktuell im Editor vorhandenen Textinhalt aus.
      *
      * @returns Der aktuelle Dokumentinhalt aus CodeMirror oder als Fallback der Wert von `fileContent`.
      */
     getContent(): string;
-    /**
-     * Rendert den äußeren Rahmen des Editors inklusive optionaler Kopfzeile (`label`) und
-     * Ziel-Container für CodeMirror.
-     *
-     * @returns Das gerenderte Lit-HTML-Template des Datei-Editors.
-     */
-    render(): import('lit-html').TemplateResult<1>;
-    /**
-     * Initialisiert den CodeMirror-Editor nach dem ersten Rendern, bindet den Scroll-Listener
-     * und springt bei aktiviertem `autoScroll` verzögert ans Dokumentende.
-     */
-    protected firstUpdated(): void;
     /**
      * Erzeugt die CodeMirror-Instanz mit Basis-Setup, Zeilenumbruch, Änderungs-Listener für
      * `"content-change"` sowie optionalem Schreibschutz und hängt sie in `editorContainer` ein.

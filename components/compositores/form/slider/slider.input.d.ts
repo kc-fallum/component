@@ -36,7 +36,8 @@ export declare class SliderInput extends BaseInput {
      */
     private get fillStyles();
     /**
-     * Hält die geerbte Eigenschaft `value` und den unteren Reglerwert {@link low} vor jedem Render-Durchlauf synchron.
+     * Synchronisiert `low`, `high` und `value` vor dem Rendern, ohne dass der obere Regler
+     * den unteren Regler überschreibt.
      *
      * @param changedProperties Map der seit dem letzten Update geänderten Eigenschaften.
      */
@@ -67,8 +68,6 @@ export declare class SliderInput extends BaseInput {
     private handleLowInput;
     /**
      * Leitet das abschließende `"change"`-Event des unteren Reglers über die Shadow-DOM-Grenze hinaus weiter.
-     *
-     * @param _e Das native `change`-Ereignis des Range-Elements.
      */
     private handleLowChange;
     /**
@@ -80,8 +79,6 @@ export declare class SliderInput extends BaseInput {
     private handleHighInput;
     /**
      * Leitet das abschließende `"change"`-Event des oberen Reglers über die Shadow-DOM-Grenze hinaus weiter.
-     *
-     * @param _e Das native `change`-Ereignis des oberen Range-Elements.
      */
     private handleHighChange;
     /**

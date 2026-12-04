@@ -1,8 +1,0 @@
-import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{s as t,t as n}from"./lit-BzOKRm_T.js";import{t as r}from"./button.input-UamKzeXl.js";import{t as i}from"./error.widget-p9W-K-mY.js";var a,o,s,c;function l(){return(l=e((()=>{r(),i(),n(),a={title:`Widgets/ErrorWidget`,component:`error-widget`,tags:[`autodocs`],argTypes:{title:{control:`text`,description:`Überschrift der Fehlermeldung`},description:{control:`text`,description:`Ausführliche Fehlerbeschreibung oder Fehlercode`}},args:{title:`Etwas ist schief gelaufen`,description:`404 | Die angeforderte Ressource konnte nicht gefunden werden.`},render:e=>t`
-    <error-widget title=${e.title} description=${e.description}></error-widget>
-  `,parameters:{docs:{description:{component:"Storybook-Konfiguration für das Fehler-Widget (`<error-widget>`)."}}}},o={},s={args:{title:`Verbindung fehlgeschlagen`,description:`500 | Ein interner Serverfehler ist aufgetreten.`}},c=[`defaultStory`,`serverError`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{}`,...o.parameters?.docs?.source}}},s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
-  args: {
-    title: "Verbindung fehlgeschlagen",
-    description: "500 | Ein interner Serverfehler ist aufgetreten."
-  }
-}`,...s.parameters?.docs?.source}}}})))()}l();export{c as __namedExportsOrder,a as default,o as defaultStory,s as serverError};
