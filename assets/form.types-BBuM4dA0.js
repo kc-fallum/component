@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";var t;function n(){return(n=e((()=>{t=function(e){return e.TEXTFIELD=`TEXTFIELD`,e.TEXTAREA=`TEXTAREA`,e.NUMBERSTEPER=`NUMBERSTEPER`,e.DROPDOWN=`DROPDOWN`,e.TOGGLE=`TOGGLE`,e.CALENDAR=`CALENDAR`,e.SLIDER=`SLIDER`,e.BUTTON=`BUTTON`,e}({})})))()}export{n,t};

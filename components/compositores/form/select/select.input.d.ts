@@ -1,0 +1,64 @@
+import { PropertyValues } from 'lit';
+import { BaseInput } from '../base.input';
+/**
+ * Beschreibt eine einzelne auswählbare Option für das {@link SelectWidget}.
+ *
+ * @property label Sichtbarer Anzeigetext der Option im Auswahlmenü.
+ * @property value Eindeutiger technischer Wert, der bei Auswahl gespeichert und im Event übergeben wird.
+ */
+export interface MultiselectOption {
+    label: string;
+    value: string;
+}
+/**
+ * Ein kompaktes Auswahl-Widget auf Basis von {@link BaseInput}.
+ * Unterstützt Einzel- und Mehrfachauswahl von {@link MultiselectOption}-Einträgen sowie eine optionale Suchleiste.
+ *
+ * @property options Liste aller verfügbaren Auswahloptionen vom Typ {@link MultiselectOption}.
+ * @property selected Liste der aktuell ausgewählten Optionswerte (`value`).
+ * @property renderSearchbar Steuert, ob im aufgeklappten Menü eine Suchleiste zum Filtern angezeigt wird.
+ * @property multiple Aktiviert die Mehrfachauswahl mit Checkboxen und Bestätigungsbutton (bei `false` nur Einzelauswahl).
+ * @property placeholder Platzhaltertext, der angezeigt wird, solange keine Option ausgewählt ist.
+ */
+export declare class SelectWidget extends BaseInput {
+    static styles: import('lit').CSSResult[];
+    options: MultiselectOption[];
+    selected: string[];
+    renderSearchbar: boolean;
+    multiple: boolean;
+    placeholder: string;
+    private isOpen;
+    private searchQuery;
+    private dropdownEl?;
+    /**
+     * Rendert die Auswahlschaltfläche mit der aktuellen Auswahlzusammenfassung
+     * sowie im geöffneten Zustand das Dropdown-Menü über {@link renderDropdown}.
+     *
+     * @returns Das gerenderte HTML-Template der Auswahlkomponente.
+     */
+    render(): import('lit-html').TemplateResult<1>;
+    /**
+     * Öffnet das Desktop-Popover, sobald das Auswahlmenü gerendert wurde.
+     *
+     * @param changedProperties Sammlung der seit dem letzten Update geänderten Eigenschaften.
+     */
+    protected updated(changedProperties: PropertyValues): void;
+    /**
+     * Filtert die verfügbaren {@link options} anhand der aktuellen Suchanfrage und rendert
+     * das geöffnete Dropdown inklusive optionaler Suchleiste, Optionsliste und Bestätigen-Button.
+     *
+     * @returns Das gerenderte HTML-Template des Dropdown-Menüs.
+     */
+    private renderDropdown;
+    /**
+     * Fügt den übergebenen Optionswert im Mehrfachauswahl-Modus zu {@link selected} hinzu bzw. entfernt ihn,
+     * oder setzt ihn im Einzelauswahl-Modus als einzigen ausgewählten Wert und schließt das Menü.
+     *
+     * @param value Der technische Wert (`value`) der angeklickten {@link MultiselectOption}.
+     */
+    private toggleSelection;
+    /**
+     * Versendet ein `"change"`-Event mit einer Kopie der aktuell ausgewählten Werte aus {@link selected}.
+     */
+    private onSubmit;
+}

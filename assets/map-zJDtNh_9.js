@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";function*t(e,t){if(e!==void 0){let n=0;for(let r of e)yield t(r,n++)}}function n(){return(n=e((()=>{})))()}export{t as n,n as t};

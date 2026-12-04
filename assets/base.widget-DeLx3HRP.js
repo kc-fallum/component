@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{h as t,n,t as r}from"./lit-BzOKRm_T.js";import{i,n as a,r as o,t as s}from"./variables-BZL0sMhq.js";var c;function l(){return(l=e((()=>{r(),i(),s(),c=class extends n{static{this.styles=[t(a),t(o)]}}})))()}export{l as n,c as t};

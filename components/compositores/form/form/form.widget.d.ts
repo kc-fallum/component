@@ -1,0 +1,99 @@
+import { LitElement } from 'lit';
+import { FormItem } from '../../../../types/form.types';
+/**
+ * Zentrales Dialog-Widget für Modal- und Nachrichtenformulare.
+ *
+ * @property variant Darstellungsvariante des Dialogs (`"modal"` oder `"message"`).
+ * @property modalTitle Überschrift im Kopfbereich des Dialogs.
+ * @property body Beschreibungstext des Dialogs.
+ * @property cancelLabel Beschriftung des Abbrechen-Buttons.
+ * @property submitLabel Beschriftung des Bestätigen-Buttons.
+ * @property height Optionale feste CSS-Höhe für das Modal-Fenster.
+ * @property items Liste der darzustellenden Formularzeilen und -gruppen.
+ */
+export declare class FormWidget extends LitElement {
+    static styles: import('lit').CSSResult[];
+    variant: "modal" | "message";
+    modalTitle: string;
+    body: string;
+    cancelLabel: string;
+    submitLabel: string;
+    height?: string;
+    items: FormItem[];
+    private formValues;
+    private isSubmitting;
+    private hasSlot;
+    private slotForm;
+    private dialogElement;
+    /**
+     * Initialisiert Formularwerte und prüft Slot-Inhalte beim Einhängen ins DOM.
+     */
+    connectedCallback(): void;
+    /**
+     * Öffnet das `<dialog>`-Element nach dem ersten Rendern modal.
+     */
+    firstUpdated(): void;
+    /**
+     * Rendert Dialog, Header, Formularfelder, Slot-Bereich und Footer-Buttons.
+     *
+     * @returns Gerendertes Template des Formular-Widgets.
+     */
+    render(): import('lit-html').TemplateResult<1>;
+    /**
+     * Befüllt `formValues` anhand der `globalIndex`-Werte aus `items`.
+     */
+    private initializeValues;
+    /**
+     * Rendert eine Feldgruppe oder ein einzelnes Formularfeld.
+     *
+     * @param item Formularzeile oder -gruppe.
+     * @param itemIndex Index in `items`.
+     * @returns Gerendertes Template.
+     */
+    private renderFormItem;
+    /**
+     * Rendert das Eingabefeld passend zum jeweiligen `InputType`.
+     *
+     * @param input Feldkonfiguration.
+     * @param inputId Eindeutige Feld-ID.
+     * @returns Gerendertes Template.
+     */
+    private renderInput;
+    /**
+     * Aktualisiert einen einzelnen Wert in `formValues`.
+     *
+     * @param index Feldindex.
+     * @param value Neuer Feldwert.
+     */
+    private updateValue;
+    /**
+     * Aktualisiert `hasSlot`, wenn sich Elemente im Standard-Slot ändern.
+     *
+     * @param e `slotchange`-Event.
+     */
+    private onSlotChange;
+    /**
+     * Schließt den Dialog und feuert `form-close`.
+     */
+    private onClose;
+    /**
+     * Schließt den Dialog beim Klick direkt auf das Backdrop-Element.
+     *
+     * @param e Klick-Event auf dem `<dialog>`.
+     */
+    private onDialogClick;
+    /**
+     * Fängt das native `cancel`-Event ab und schließt über `onClose`.
+     *
+     * @param e Dialog-Cancel-Event.
+     */
+    private onDialogCancel;
+    /**
+     * Feuert `form-cancel`.
+     */
+    private onCancel;
+    /**
+     * Feuert `form-submit` mit aktuellen Feldwerten und Slot-`FormData`.
+     */
+    private onSubmit;
+}
