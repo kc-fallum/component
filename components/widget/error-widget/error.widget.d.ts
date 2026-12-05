@@ -1,25 +1,24 @@
 import { BaseWidget } from '../../compositores/base.widget';
 /**
- * Fehlerseiten-Widget (`error-widget`) auf Basis von {@link BaseWidget}.
+ * Widget (`error-widget`) auf Basis von {@link BaseWidget} für Fehler- und Leerzustände.
  *
- * Zeigt eine zentrierte Fehlermeldung mit Warnsymbol, Titel und Beschreibungstext an,
- * wenn eine Seite nicht existiert, ein Inhalt nicht geladen werden konnte oder Berechtigungen
- * fehlen. Über den aus {@link routerContext} bezogenen {@link IRouter} bietet es Schaltflächen
- * zur Rückkehr zur vorherigen Seite sowie zur Startseite.
+ * Zeigt Icon, Titel, Beschreibungstext und einen Aktionsbereich mit `slot="actions"`
+ * inklusive Standard-Buttons („Zurück“ und „Startseite“) als Slot-Fallback.
  *
- * @property title Überschrift der Fehlermeldung.
- * @property description Ausführliche Fehlerbeschreibung; ein führendes `"Error:"`-Präfix wird bei der Anzeige entfernt.
+ * @property icon Optionales FontAwesome-Icon (Standard: `"fa-triangle-exclamation"`).
+ * @property title Überschrift der Anzeige.
+ * @property description Beschreibungstext; ein führendes `"Error:"`-Präfix wird entfernt.
  */
 export declare class ErrorWidget extends BaseWidget {
     static styles: import('lit').CSSResult[];
+    icon: string;
     title: string;
     description: string;
     private router;
     /**
-     * Rendert die Fehlerkarte mit Warnsymbol, Titel, bereinigtem Beschreibungstext sowie
-     * Navigations-Schaltflächen für „Zurück“ und „Startseite“.
+     * Rendert das Widget mit Icon, Titel, bereinigter Beschreibung und Aktions-Slot.
      *
-     * @returns Das gerenderte Lit-HTML-Template der Fehlerseite.
+     * @returns Das gerenderte Lit-HTML-Template.
      */
     render(): import('lit-html').TemplateResult<1>;
 }

@@ -1,0 +1,43 @@
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{h as t,i as n,s as r,t as i}from"./lit-BzOKRm_T.js";import{a,l as o,r as s,s as c,t as l}from"./decorate-cH5y2Btd.js";import{t as u}from"./query-DOHNhzf6.js";import{n as d,t as f}from"./base.widget-DeLx3HRP.js";import{n as p}from"./when-WXBWJpxe.js";import{n as m,t as h}from"./repeat-BznO6rny.js";import{t as g}from"./dropdown-item-CHv6DGYI.js";import{t as _}from"./text.input-z4Pnq1jW.js";import{n as v,r as y,t as b}from"./shortcut.widget-D-G5JNmJ.js";import{n as x,t as S}from"./class-map-Cs4I5aWJ.js";var C;function w(){return(w=e((()=>{C=`:host{anchor-scope:--search-anchor;width:-webkit-fill-available;width:-moz-available;width:stretch;min-width:200px;display:block;position:relative}.search-container{anchor-name:--search-anchor;background-color:var(--color-super-raised-bg);border:1px solid var(--color-border);box-sizing:border-box;border-radius:inherit;cursor:pointer;flex-direction:column;align-items:stretch;gap:0;width:-webkit-fill-available;width:-moz-available;width:stretch;min-width:200px;display:flex;position:relative}.action-container{border-top:1px solid var(--color-border);align-items:center;display:flex}@media (width>=768px){.search-container{flex-direction:row;align-items:center}.action-container{border-top:none;border-left:1px solid var(--color-border);height:100%}}.search-bar{cursor:pointer;flex:1;align-items:center;width:-webkit-fill-available;width:-moz-available;width:stretch;display:flex;position:relative}.search-icon{text-align:center;color:var(--color-text-secondary);padding:var(--space-2) var(--space-3);font-size:var(--text-base);cursor:pointer;flex:none}.search-container text-input{font-size:var(--text-base);color:var(--color-text-default);margin-left:var(--space-4);cursor:text;border:none;flex:1;height:100%}.search-shortcut{padding:var(--space-1) var(--space-2);margin:0 var(--space-4);font-size:var(--text-xs);border:1px solid var(--color-border);border-radius:var(--radius-sm);background-color:var(--color-raised-bg);color:var(--color-text-secondary);cursor:pointer;-webkit-user-select:none;user-select:none;justify-content:center;align-items:center;font-family:monospace;display:none}@media (width>=768px){.search-shortcut{display:flex}}.search-results{width:max-content;min-width:-webkit-fill-available;min-width:-moz-available;min-width:stretch;z-index:var(--z-dropdown,900);background-color:var(--color-super-raised-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;max-height:40vh;padding:var(--space-1);box-sizing:border-box;flex-direction:column;gap:0;display:flex;position:absolute;top:calc(100% + 4px);left:0;overflow-y:auto}@supports (position-anchor:--search-anchor) and (anchor-scope:--search-anchor){.search-results{position-anchor:--search-anchor;top:anchor(bottom);left:anchor(left);width:anchor-size(width);position-try-fallbacks:flip-block, flip-inline, flip-block flip-inline;max-width:calc(100vw - 1rem);margin-block-start:4px;position:fixed}}.search-result-item{box-sizing:border-box;border-radius:var(--radius-sm);cursor:pointer;text-align:left;background:0 0;border:1px solid #0000;width:-webkit-fill-available;width:-moz-available;width:stretch;padding:0;display:block}.search-result-item:hover,.search-result-item.is-active{background-color:var(--color-hover,var(--color-raised-bg));border-color:var(--color-border)}.search-result-title{font-size:var(--text-sm);font-weight:var(--font-semibold);color:var(--color-text-primary);white-space:nowrap;margin:0}.search-result-desc{font-size:var(--text-xs);color:var(--color-text-secondary);margin:0 0 0 var(--space-4);white-space:nowrap}`})))()}var T;function E(){return(E=e((()=>{g(),_(),b(),i(),s(),S(),h(),d(),y(),w(),T=class extends f{static{this.styles=[...f.styles,t(C)]}constructor(){super(),this.data=[],this.showResults=!1,this.placeholder=`Liste durchsuchen`,this.isOpen=!1,this.currentQuery=``,this.selectedIndex=-1,this.filteredData=[],this.lastQuery=null,this.lastData=null,this.cachedFilteredData=[],this.handleKeydown=e=>{if(this.isOpen&&this.filteredData.length!==0){if(e.key===`ArrowDown`)e.preventDefault(),this.selectedIndex=(this.selectedIndex+1)%this.filteredData.length,this.scrollToSelected();else if(e.key===`ArrowUp`)e.preventDefault(),this.selectedIndex=(this.selectedIndex-1+this.filteredData.length)%this.filteredData.length,this.scrollToSelected();else if(e.key===`Enter`&&this.selectedIndex>=0){e.preventDefault();let t=this.filteredData[this.selectedIndex];t&&this.onClick(t,e)}}},this.handleDocumentClick=e=>{e.composedPath().includes(this)||(this.isOpen=!1)},this.handleShortcutAction=e=>{e&&e.stopPropagation(),this.focusInput(),this.showResults&&(this.isOpen=!0)},this.handleContainerClick=e=>{let t=e.target;t?.closest&&(t.closest(`[slot='action']`)||t.closest(`.search-results`))||(this.focusInput(),this.showResults&&(this.isOpen=!0))},new v(this,[{keys:`escape`,action:()=>{this.isOpen&&(this.isOpen=!1,this.selectedIndex=-1)}}])}connectedCallback(){super.connectedCallback(),document.addEventListener(`click`,this.handleDocumentClick)}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener(`click`,this.handleDocumentClick)}render(){return r`
+      <div
+        class="search-container"
+        @click=${this.handleContainerClick}
+        @keydown=${this.handleKeydown}
+        @focusin=${()=>{this.showResults&&(this.isOpen=!0)}}
+      >
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <text-input
+            class="search-input-trigger"
+            variant="search"
+            appearance="ghost"
+            .label=${this.placeholder||`Suche`}
+            .placeholder=${this.placeholder}
+            .value=${this.currentQuery}
+            @value-changed="${e=>this.onInput(e)}"
+          ></text-input>
+          <shortcut-widget
+            keys="ctrl+k"
+            label="Strg+K"
+            @action=${this.handleShortcutAction}
+          ></shortcut-widget>
+        </div>
+        <div class="action-container" @click=${e=>e.stopPropagation()}>
+          <slot name="action"></slot>
+        </div>
+
+        ${p(this.showResults&&this.isOpen&&this.filteredData.length>0,()=>r`
+            <div class="search-results" popover="manual">
+              ${m(this.filteredData,e=>e.id,(e,t)=>r`
+                  <dropdown-item
+                    @click="${t=>this.onClick(e,t)}"
+                    class=${x({"search-result-item":!0,"is-active":this.selectedIndex===t})}
+                  >
+                    <span class="search-result-title">${e.label}</span>
+                    <span class="search-result-desc">${e.description}</span>
+                  </dropdown-item>
+                `)}
+            </div>
+          `,()=>n)}
+      </div>
+    `}willUpdate(e){super.willUpdate(e),(e.has(`data`)||e.has(`currentQuery`))&&(this.filteredData=this.getFilteredData(this.currentQuery))}updated(e){super.updated(e),this.resultsEl&&typeof this.resultsEl.showPopover==`function`&&!this.resultsEl.matches(`:popover-open`)&&this.resultsEl.showPopover()}scrollToSelected(){this.updateComplete.then(()=>{(this.shadowRoot?.querySelectorAll(`.search-result-item`)?.[this.selectedIndex])?.scrollIntoView({block:`nearest`})})}getFilteredData(e){if(this.lastQuery===e&&this.lastData===this.data)return this.cachedFilteredData;if(this.lastQuery=e,this.lastData=this.data,!this.data)return this.cachedFilteredData=[],this.cachedFilteredData;let t=e.toLowerCase();return this.cachedFilteredData=this.data.filter(e=>e.label.toLowerCase().includes(t)),this.cachedFilteredData}focusInput(){let e=this.inputElement?.shadowRoot?.querySelector(`input`);e&&e.focus()}onInput(e){let t=String(e.detail.value);this.currentQuery=t,this.showResults&&(this.isOpen=!0),this.dispatchEvent(new CustomEvent(`input`,{bubbles:!0,composed:!0,detail:{query:t,value:this.getFilteredData(t)}}))}onClick(e,t){t.stopPropagation(),this.currentQuery=``,this.isOpen=!1,this.dispatchEvent(new CustomEvent(`click`,{bubbles:!0,composed:!0,detail:{value:e}}))}},l([c({type:Array})],T.prototype,`data`,void 0),l([c({type:Boolean})],T.prototype,`showResults`,void 0),l([c({type:String})],T.prototype,`placeholder`,void 0),l([a()],T.prototype,`isOpen`,void 0),l([a()],T.prototype,`currentQuery`,void 0),l([a()],T.prototype,`selectedIndex`,void 0),l([u(`.search-input-trigger`)],T.prototype,`inputElement`,void 0),l([u(`.search-results`)],T.prototype,`resultsEl`,void 0),T=l([o(`search-bar`)],T)})))()}export{E as t};
