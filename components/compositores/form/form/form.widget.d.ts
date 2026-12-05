@@ -25,12 +25,13 @@ export declare class FormWidget extends LitElement {
     private hasSlot;
     private slotForm;
     private dialogElement;
+    private modalElement;
     /**
      * Initialisiert Formularwerte und prüft Slot-Inhalte beim Einhängen ins DOM.
      */
     connectedCallback(): void;
     /**
-     * Öffnet das `<dialog>`-Element nach dem ersten Rendern modal.
+     * Öffnet das `<dialog>`-Element nach dem ersten Rendern modal und setzt den Fokus auf den Modal-Container.
      */
     firstUpdated(): void;
     /**
