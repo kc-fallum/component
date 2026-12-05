@@ -31,3 +31,8 @@ export declare class ChecklistWidget extends BaseInput {
      */
     render(): TemplateResult;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "checklist-widget": ChecklistWidget;
+    }
+}

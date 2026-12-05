@@ -68,3 +68,8 @@ export declare class StepperWidget extends BaseWidget {
      */
     private increment;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "stepper-widget": StepperWidget;
+    }
+}

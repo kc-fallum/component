@@ -63,3 +63,8 @@ export declare class TabSwitch extends BaseWidget {
      */
     private onClick;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "tabs-switch": TabSwitch;
+    }
+}

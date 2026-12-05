@@ -98,3 +98,8 @@ export declare class FormWidget extends LitElement {
      */
     private onSubmit;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "form-widget": FormWidget;
+    }
+}

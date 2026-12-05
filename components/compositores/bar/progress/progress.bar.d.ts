@@ -28,3 +28,8 @@ export declare class ProgressWidget extends BaseWidget {
      */
     render(): TemplateResult;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "progress-bar": ProgressWidget;
+    }
+}

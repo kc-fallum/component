@@ -72,3 +72,8 @@ export declare class FileCodeEditor extends LitElement {
      */
     private initEditor;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "file-editor": FileCodeEditor;
+    }
+}

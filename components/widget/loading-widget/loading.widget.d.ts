@@ -13,3 +13,8 @@ export declare class LoadingWidget extends BaseWidget {
      */
     render(): import('lit-html').TemplateResult<1>;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "loading-widget": LoadingWidget;
+    }
+}

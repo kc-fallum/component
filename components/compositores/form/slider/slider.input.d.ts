@@ -89,4 +89,9 @@ export declare class SliderInput extends BaseInput {
      */
     private getProcent;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "slider-input": SliderInput;
+    }
+}
 export {};

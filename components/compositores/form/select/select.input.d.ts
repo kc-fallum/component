@@ -62,3 +62,8 @@ export declare class SelectWidget extends BaseInput {
      */
     private onSubmit;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "selection-input": SelectWidget;
+    }
+}

@@ -60,3 +60,8 @@ export declare class LineChart extends BaseChart {
      */
     protected renderOverlay(): TemplateResult<1>;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "line-chart": LineChart;
+    }
+}

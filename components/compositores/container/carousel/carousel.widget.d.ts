@@ -125,3 +125,8 @@ export declare class CarouselWidget extends BaseWidget {
      */
     private updateHeight;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "carousel-widget": CarouselWidget;
+    }
+}

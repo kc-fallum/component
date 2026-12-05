@@ -43,4 +43,9 @@ export declare class ButtonInput extends BaseInput {
      */
     private getSize;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "button-input": ButtonInput;
+    }
+}
 export {};

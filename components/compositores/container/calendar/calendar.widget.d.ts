@@ -153,4 +153,9 @@ export declare class CalendarFilter extends BaseWidget {
      */
     private onSubmit;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "calendar-widget": CalendarFilter;
+    }
+}
 export {};

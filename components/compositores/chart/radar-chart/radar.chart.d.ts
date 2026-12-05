@@ -20,3 +20,8 @@ export declare class RadarChart extends BaseChart {
      */
     protected getChartConfig(): ChartConfiguration;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "radar-chart": RadarChart;
+    }
+}

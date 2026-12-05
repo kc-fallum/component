@@ -41,3 +41,8 @@ export declare class FieldGroup extends LitElement {
      */
     private handleSlotChange;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "field-group": FieldGroup;
+    }
+}

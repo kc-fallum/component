@@ -42,4 +42,9 @@ export declare class CardWidget extends BaseWidget {
      */
     render(): import('lit-html').TemplateResult<1>;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "card-item": CardWidget;
+    }
+}
 export {};

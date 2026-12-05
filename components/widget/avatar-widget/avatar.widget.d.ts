@@ -55,3 +55,8 @@ export declare class AvatarWidget extends BaseWidget {
      */
     private handleImageError;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "avatar-widget": AvatarWidget;
+    }
+}

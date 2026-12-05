@@ -26,4 +26,9 @@ export declare class AreaChart extends BaseChart {
      */
     protected getChartConfig(): ChartConfiguration;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "area-chart": AreaChart;
+    }
+}
 export {};

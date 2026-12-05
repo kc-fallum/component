@@ -90,3 +90,8 @@ export declare class HeatmapWidget extends BaseWidget {
      */
     private handleCellClick;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "heatmap-widget": HeatmapWidget;
+    }
+}

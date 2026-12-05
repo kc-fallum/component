@@ -37,3 +37,8 @@ export declare class SidebarWidget extends LitElement {
      */
     private handleToggleMobile;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "sidebar-widget": SidebarWidget;
+    }
+}

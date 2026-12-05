@@ -27,4 +27,9 @@ export declare class ToggleInput extends BaseInput {
      */
     private onChange;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "toggle-input": ToggleInput;
+    }
+}
 export {};

@@ -48,3 +48,8 @@ export declare class ColorPicker extends BaseInput {
      */
     private emit;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "color-picker-input": ColorPicker;
+    }
+}

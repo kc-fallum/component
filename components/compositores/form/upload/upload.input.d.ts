@@ -100,3 +100,8 @@ export declare class UploadWidget extends BaseInput {
      */
     private processFiles;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "upload-input": UploadWidget;
+    }
+}

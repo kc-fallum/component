@@ -33,3 +33,8 @@ export declare class ShortcutWidget extends LitElement {
      */
     private triggerAction;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "shortcut-widget": ShortcutWidget;
+    }
+}

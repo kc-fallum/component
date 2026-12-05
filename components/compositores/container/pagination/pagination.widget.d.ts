@@ -28,3 +28,8 @@ export declare class PaginationWidget extends BaseWidget {
      */
     private handleNext;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "pagination-widget": PaginationWidget;
+    }
+}

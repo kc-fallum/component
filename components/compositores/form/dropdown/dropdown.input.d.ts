@@ -108,3 +108,8 @@ export declare class DropdownInput extends BaseInput {
      */
     private focusItemElement;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "dropdown-input": DropdownInput;
+    }
+}

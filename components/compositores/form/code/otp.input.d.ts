@@ -72,3 +72,8 @@ export declare class OtpInput extends LitElement {
      */
     private dispatchChange;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "otp-input": OtpInput;
+    }
+}

@@ -23,3 +23,8 @@ export declare class LogoWidget extends LitElement {
      */
     render(): import('lit-html').TemplateResult<1> | undefined;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "logo-widget": LogoWidget;
+    }
+}

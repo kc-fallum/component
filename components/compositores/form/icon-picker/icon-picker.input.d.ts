@@ -77,3 +77,8 @@ export declare class IconPickerInput extends BaseInput {
      */
     private emitChange;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "icon-picker-input": IconPickerInput;
+    }
+}

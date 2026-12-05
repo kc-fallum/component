@@ -48,3 +48,8 @@ export declare class BarChart extends BaseChart {
      */
     protected getChartConfig(): ChartConfiguration;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "bar-chart": BarChart;
+    }
+}

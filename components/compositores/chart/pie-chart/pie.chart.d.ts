@@ -43,3 +43,8 @@ export declare class PieChart extends BaseChart {
      */
     protected getChartConfig(): ChartConfiguration;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "pie-chart": PieChart;
+    }
+}

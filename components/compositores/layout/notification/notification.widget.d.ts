@@ -47,3 +47,8 @@ export declare class NotificationComponent extends BaseWidget {
      */
     private removeNotification;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "notification-widget": NotificationComponent;
+    }
+}

@@ -117,4 +117,9 @@ export declare class TextInput extends BaseInput {
      */
     private validateInput;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "text-input": TextInput;
+    }
+}
 export {};

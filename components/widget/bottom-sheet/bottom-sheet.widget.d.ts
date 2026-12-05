@@ -60,3 +60,8 @@ export declare class BottomSheetWidget extends BaseWidget {
      */
     private onScrollEnd;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "bottom-sheet-widget": BottomSheetWidget;
+    }
+}

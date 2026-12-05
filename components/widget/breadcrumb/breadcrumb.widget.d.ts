@@ -37,3 +37,8 @@ export declare class BreadcrumbWidget extends BaseWidget {
      */
     private handleClick;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "breadcrumb-widget": BreadcrumbWidget;
+    }
+}

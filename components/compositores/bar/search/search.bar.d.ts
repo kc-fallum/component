@@ -129,4 +129,9 @@ export declare class SearchWidget extends BaseWidget {
      */
     private onClick;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "search-bar": SearchWidget;
+    }
+}
 export {};

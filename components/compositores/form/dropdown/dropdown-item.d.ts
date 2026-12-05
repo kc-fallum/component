@@ -15,3 +15,8 @@ export declare class DropdownItem extends BaseWidget {
      */
     render(): import('lit-html').TemplateResult<1>;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "dropdown-item": DropdownItem;
+    }
+}

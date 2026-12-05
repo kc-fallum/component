@@ -103,3 +103,8 @@ export declare class ActionBar extends BaseWidget {
      */
     private handleResize;
 }
+declare global {
+    interface HTMLElementTagNameMap {
+        "action-bar": ActionBar;
+    }
+}
