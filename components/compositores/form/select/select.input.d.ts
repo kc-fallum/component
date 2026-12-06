@@ -19,6 +19,7 @@ export interface MultiselectOption {
  * @property renderSearchbar Steuert, ob im aufgeklappten Menü eine Suchleiste zum Filtern angezeigt wird.
  * @property multiple Aktiviert die Mehrfachauswahl mit Checkboxen und Bestätigungsbutton (bei `false` nur Einzelauswahl).
  * @property placeholder Platzhaltertext, der angezeigt wird, solange keine Option ausgewählt ist.
+ * @property embedded Blendet abgerundete Ecken und die obere Rahmenlinie aus, wenn das Feld eingebettet dargestellt wird (Standard: `true`).
  */
 export declare class SelectWidget extends BaseInput {
     static styles: import('lit').CSSResult[];
@@ -27,6 +28,7 @@ export declare class SelectWidget extends BaseInput {
     renderSearchbar: boolean;
     multiple: boolean;
     placeholder: string;
+    embedded: boolean;
     private isOpen;
     private searchQuery;
     private dropdownEl?;

@@ -1,8 +1,0 @@
-import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{s as t,t as n}from"./lit-BzOKRm_T.js";import{t as r}from"./dropdown-item-Dey59xyP.js";var i,a,o,s;function c(){return(c=e((()=>{r(),n(),i={title:`Compositores/Form/DropdownItem`,component:`dropdown-item`,tags:[`autodocs`],argTypes:{label:{control:`text`,description:`Anzeigetext im Standard-Slot des Menüeintrags`},selected:{control:`boolean`,description:`Hebt den Eintrag als aktuell ausgewählt hervor`}},args:{label:`Kegelbahn 1`,selected:!1},render:e=>t`
-    <dropdown-item ?selected=${e.selected}>${e.label}</dropdown-item>
-  `,parameters:{docs:{description:{component:"Storybook-Metadaten für einen einzelnen Dropdown-Eintrag `dropdown-item` ({@link DropdownItem})."}}}},a={},o={args:{label:`Kegelbahn 2`,selected:!0}},s=[`defaultStory`,`selected`],a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{}`,...a.parameters?.docs?.source},description:{story:`Standard-Story für einen einzelnen Dropdown-Eintrag im nicht ausgewählten Zustand.`,...a.parameters?.docs?.description}}},o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
-  args: {
-    label: "Kegelbahn 2",
-    selected: true
-  }
-}`,...o.parameters?.docs?.source},description:{story:`Story für einen ausgewählten Dropdown-Eintrag.`,...o.parameters?.docs?.description}}}})))()}c();export{s as __namedExportsOrder,i as default,a as defaultStory,o as selected};

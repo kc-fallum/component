@@ -18,11 +18,13 @@ export interface DropdownItem {
  *
  * @property label Platzhalter- bzw. Beschriftungstext, der angezeigt wird, solange kein Eintrag ausgewählt ist.
  * @property items Liste der auswählbaren Einträge vom Typ {@link DropdownItem}.
+ * @property embedded Blendet abgerundete Ecken und die obere Rahmenlinie aus, wenn das Feld eingebettet dargestellt wird (Standard: `true`).
  */
 export declare class DropdownInput extends BaseInput {
     static styles: import('lit').CSSResult[];
     label: string;
     items: DropdownItem[];
+    embedded: boolean;
     private isOpen;
     private isMobileView;
     private menuEl;
