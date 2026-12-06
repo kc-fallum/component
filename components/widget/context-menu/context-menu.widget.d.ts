@@ -9,12 +9,14 @@ import { LitElement, PropertyValues } from 'lit';
  *
  * @property icon FontAwesome-Icon-Klassen für die Auslöser-Schaltfläche.
  * @property title Überschrift des mobilen {@link BottomSheetWidget}.
+ * @property variant Darstellungsvariante des Auslöser-Buttons (`"ghost"`, `"outline"` oder `"full"`).
  * @property open Gibt an, ob das Kontextmenü aktuell geöffnet ist (wird als HTML-Attribut reflektiert).
  */
 export declare class ContextMenuWidget extends LitElement {
     static styles: import('lit').CSSResult[];
     icon: string;
     title: string;
+    variant: "ghost" | "outline" | "full";
     open: boolean;
     private isMobileView;
     private menuEl?;

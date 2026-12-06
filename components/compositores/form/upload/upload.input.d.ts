@@ -9,6 +9,7 @@ import { BaseInput } from '../base.input';
  * @property text Haupttext innerhalb der Drag-and-Drop-Fläche.
  * @property filesLimit Maximale Anzahl gleichzeitig erlaubter Dateien bzw. Ordner (Standard aus {@link VALIDATION_CONFIG}).
  * @property maxFileSize Maximal erlaubte Dateigröße pro Datei in Kilobyte (Standard aus {@link VALIDATION_CONFIG}).
+ * @property maxTotalSize Optional maximal erlaubte Gesamtgröße aller ausgewählten Dateien in Kilobyte.
  * @property allowDirectory Aktiviert die zusätzliche Schaltfläche zur Auswahl ganzer Ordner.
  * @property directoryText Beschriftung der Schaltfläche zur Ordnerauswahl.
  * @property allowDirectoryAttr Attribut-Accessor (`allow-directory`) zum Lesen und Setzen von {@link allowDirectory}.
@@ -21,6 +22,7 @@ export declare class UploadWidget extends BaseInput {
     text: string;
     filesLimit: number;
     maxFileSize: number;
+    maxTotalSize?: number;
     allowDirectory: boolean;
     directoryText: string;
     private selectedFiles;
@@ -92,8 +94,8 @@ export declare class UploadWidget extends BaseInput {
     private extractFilesFromDataTransfer;
     /**
      * Verarbeitet hinzugefügte Dateien aus Drag-Events oder nativen Datei-/Ordner-Inputs,
-     * prüft {@link filesLimit} sowie {@link maxFileSize}, zeigt bei Verstößen eine native Validierungsmeldung
-     * und versendet bei Erfolg das `"files-selected"`-Event.
+     * prüft {@link filesLimit}, {@link maxFileSize} sowie {@link maxTotalSize}, zeigt bei Verstößen
+     * eine native Validierungsmeldung und versendet bei Erfolg das `"files-selected"`-Event.
      *
      * @param e Optionales `DragEvent`, aus dem die Dateien über {@link extractFilesFromDataTransfer} gelesen werden.
      * @param input Optionales alternatives `HTMLInputElement` (z. B. das versteckte Ordner-Input-Element).

@@ -6,6 +6,7 @@ import { LitElement } from 'lit';
  * - `sidebar` – optionale Seitenleiste
  * - `badge` – optionales Abzeichen oder Symbol links neben dem Seitentitel
  * - `header-actions` – Aktions-Schaltflächen im Kopfbereich (ab 500 px Breite sichtbar)
+ * - `mobile-action` – kompakte Aktion rechts im Kopfbereich für schmale Ansichten bis 768 px Breite
  * - `main` – Hauptinhalt der Seite
  * - Standard-Slot – zusätzlicher Inhalt unterhalb von `main`
  * - `footer` – optionaler eigener Footer (Standardinhalt: {@link FooterWidget}, ausblendbar über `hideFooter`)
