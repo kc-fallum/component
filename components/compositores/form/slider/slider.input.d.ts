@@ -24,6 +24,10 @@ export declare class SliderInput extends BaseInput {
     high: number;
     variant: Variant;
     orientation: Orientation;
+    /**
+     * Aktueller Wert für den Range-Modus. Wird intern als Array gespeichert, aber nur bei Bedarf an value weitergegeben.
+     */
+    protected _rangeValue?: number[];
     private isDraggingLow;
     private isDraggingHigh;
     private isHoveringLow;

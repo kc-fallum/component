@@ -37,6 +37,11 @@ export declare abstract class BaseChart extends LitElement {
     protected canvasElement: HTMLCanvasElement;
     protected chartInstance?: Chart;
     /**
+     * Baut die Chart.js-Instanz bei erneutem Einhängen in das DOM wieder auf,
+     * sofern bereits gerendert wurde und keine aktive Instanz besteht.
+     */
+    connectedCallback(): void;
+    /**
      * Zerstört die aktive Chart.js-Instanz beim Entfernen der Komponente aus dem DOM,
      * um Speicherlecks und verwaiste Event-Listener zu vermeiden.
      */

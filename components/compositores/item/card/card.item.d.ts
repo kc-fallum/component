@@ -16,6 +16,7 @@ type Variant = "ghost" | "primary";
  * - `image-overlay`: Überlagerung über dem Titelbild.
  * - `header`: Ersetzt die Standard-Kopfzeile aus Titel, Beschreibung, `badge` und `action`.
  * - `badge`: Symbol oder Kennzeichnung links neben dem Kartentitel.
+ * - `description`: Ersetzt die Standard-Kurzbeschreibung (`description`) unterhalb des Titels.
  * - `action`: Schaltflächen oder Zusatzinformationen rechts in der Kopfzeile.
  * - `content`: Hauptinhalt der Karte.
  * - `footer`: Optionaler Fußbereich unterhalb des Inhalts.

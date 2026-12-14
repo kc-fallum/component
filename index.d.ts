@@ -42,6 +42,7 @@ export * from './components/widget/breadcrumb/breadcrumb.widget';
 export * from './components/widget/contact-widget/contact.widget';
 export * from './components/widget/context-menu/context-menu.widget';
 export * from './components/widget/datenschutz-widget/datenschutz.widget';
+export * from './components/widget/drawer-widget/drawer.widget';
 export * from './components/widget/error-widget/error.widget';
 export * from './components/widget/file-editor/file.editor';
 export * from './components/widget/file-manager/file-manager.widget';

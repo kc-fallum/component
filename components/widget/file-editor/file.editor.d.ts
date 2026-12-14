@@ -29,6 +29,11 @@ export declare class FileCodeEditor extends LitElement {
      */
     updated(changedProperties: PropertyValues): void;
     /**
+     * Baut den CodeMirror-Editor bei erneutem Einhängen in das DOM wieder auf,
+     * sofern das Shadow-DOM bereits gerendert wurde und keine aktive Editor-Instanz besteht.
+     */
+    connectedCallback(): void;
+    /**
      * Entfernt den Scroll-Listener und zerstört die CodeMirror-Instanz beim Aushängen aus dem DOM.
      */
     disconnectedCallback(): void;
@@ -57,10 +62,14 @@ export declare class FileCodeEditor extends LitElement {
      */
     getContent(): string;
     /**
-     * Initialisiert den CodeMirror-Editor nach dem ersten Rendern, bindet den Scroll-Listener
-     * und springt bei aktiviertem `autoScroll` verzögert ans Dokumentende.
+     * Initialisiert den CodeMirror-Editor nach dem ersten Rendern über {@link setupEditor}.
      */
     protected firstUpdated(): void;
+    /**
+     * Erstellt die CodeMirror-Instanz, registriert den Scroll-Listener und springt bei
+     * aktiviertem `autoScroll` kurz verzögert ans Dokumentende.
+     */
+    private setupEditor;
     /**
      * Überwacht das Scrollverhalten im Editor und merkt sich in `userScrolledUp`,
      * ob der Benutzer weiter als 80 px vom unteren Rand entfernt ist.
