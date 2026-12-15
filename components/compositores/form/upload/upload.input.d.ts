@@ -31,7 +31,7 @@ export declare class UploadWidget extends BaseInput {
     private previewName;
     private inputElement;
     private folderInputElement?;
-    private previewDialog;
+    private imagePreview;
     get allowDirectoryAttr(): boolean;
     get files(): File[];
     /**

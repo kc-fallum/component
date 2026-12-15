@@ -13,6 +13,7 @@ import { BaseWidget } from '../../compositores/base.widget';
  * @property url Optionale direkte Bild-URL; hat bei Angabe Vorrang vor dem Nachschlagen über {@link spielerId}.
  * @property icon Optionale FontAwesome-Icon-Klasse für ein kleines Badge oberhalb des Avatars (z. B. eine Krone).
  * @property iconColor Optionale CSS-Farbangabe für das Badge-Icon ({@link icon}).
+ * @property noPreview Deaktiviert bei `true` (Attribut `no-preview`) das Öffnen der vergrößerten Bildvorschau beim Klick.
  */
 export declare class AvatarWidget extends BaseWidget {
     static styles: import('lit').CSSResult[];
@@ -21,7 +22,9 @@ export declare class AvatarWidget extends BaseWidget {
     url: string;
     icon?: string;
     iconColor?: string;
+    noPreview: boolean;
     private hasImageError;
+    private imagePreview?;
     /**
      * TanStack-Query-Controller auf dem globalen {@link queryClient}, der alle Avatare einmalig
      * über {@link mediaQueries.allAvatars} lädt und gemeinsam zwischenspeichert, um wiederholte
@@ -50,6 +53,13 @@ export declare class AvatarWidget extends BaseWidget {
      * @returns Das Lit-HTML-Template des Avatar-Widgets.
      */
     render(): import('lit-html').TemplateResult<1>;
+    /**
+     * Öffnet beim Klick auf das Avatar-Bild die vergrößerte Bildvorschau, sofern die Vorschau
+     * nicht per {@link noPreview} deaktiviert wurde und ein gültiges Bild geladen ist.
+     *
+     * @param event Auslösendes Klick-Event.
+     */
+    private handleAvatarClick;
     /**
      * Aktiviert beim Fehlschlagen des Bildabrufs den Fallback-Zustand ({@link hasImageError}).
      */

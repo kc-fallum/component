@@ -49,6 +49,7 @@ export * from './components/widget/file-manager/file-manager.widget';
 export * from './components/widget/footer-widget/footer-widget';
 export * from './components/widget/heatmap-widget/heatmap.widget';
 export * from './components/widget/heatmap-widget/index';
+export * from './components/widget/image-preview/image-preview.widget';
 export * from './components/widget/impressum-widget/impressum.widget';
 export * from './components/widget/loading-widget/loading.widget';
 export * from './components/widget/logo-widget/logo.widget';
