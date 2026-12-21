@@ -58,6 +58,7 @@ export * from './components/widget/sidebar-widget/sidebar.widget';
 export * from './components/widget/skeleton-widget/skeleton.widget';
 export * from './components/widget/tab-widget/tab-widget';
 export * from './components/widget/tool-bar/tool-bar.widget';
+export * from './components/widget/hotkey-cheatsheet/hotkey-cheatsheet.widget';
 export * from './components/widget/tooltip-widget/tooltip.widget';
 export * from './context/router.context';
 export * from './utils/draggable.util';

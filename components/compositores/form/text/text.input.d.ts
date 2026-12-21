@@ -89,6 +89,12 @@ export declare class TextInput extends BaseInput {
      */
     private getIconClass;
     /**
+     * Liefert eine lesbare deutsche Bezeichnung für den aktiven Validierungstyp ({@link type}).
+     *
+     * @returns Deutsche Feldbezeichnung für Überschriften und Fehlermeldungen.
+     */
+    private getTypeLabel;
+    /**
      * Prüft den aktuellen Eingabewert gegen die fachlichen Regeln aus {@link VALIDATION_CONFIG}
      * für den jeweiligen Validierungstyp und erstellt daraus eine Liste für die Checkliste.
      *

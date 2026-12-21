@@ -51,7 +51,14 @@ export declare class ImagePreviewWidget extends BaseWidget {
     downloadFilename: string;
     showDownload: boolean;
     private isMainImageLoaded;
+    private isOpen;
     private dialog;
+    private releaseScope?;
+    private readonly formatForAria;
+    /** Schließt die geöffnete Bildvorschau per `Escape` im exklusiven Scope. */
+    protected handleEscape(): void;
+    /** Gibt den exklusiven Scope beim Entfernen aus dem DOM frei. */
+    disconnectedCallback(): void;
     /**
      * Öffnet den modalen Vorschaudialog und übernimmt optional übergebene Bild- und Textoptionen.
      *

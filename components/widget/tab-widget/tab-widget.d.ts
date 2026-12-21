@@ -28,6 +28,7 @@ export declare class TabWidget extends LitElement {
     icon: string;
     openIcon: string;
     open: boolean;
+    private triggerBtn?;
     /**
      * Rendert bei geöffnetem Zustand den klickbaren Hintergrund, die ausklappbare Liste
      * der {@link TabWidgetItem}-Aktionen sowie den zentralen Auslöse-Button.
@@ -36,12 +37,18 @@ export declare class TabWidget extends LitElement {
      */
     render(): import('lit-html').TemplateResult<1>;
     /**
+     * Schließt das geöffnete Aktionsmenü beim Drücken von `Escape` und gibt den Fokus an den Auslöser zurück.
+     *
+     * @param e Auslösendes Tastatur-Event innerhalb des Menüs.
+     */
+    private onMenuKeyDown;
+    /**
      * Schaltet das Aktionsmenü zwischen geöffnetem und geschlossenem Zustand um.
      * Falls genau ein Eintrag vorhanden ist, wird dieser direkt ausgeführt statt das Menü zu öffnen.
      */
     private toggle;
     /**
-     * Schließt das aufgeklappte Aktionsmenü und blendet den Hintergrund aus.
+     * Schließt das aufgeklappte Aktionsmenü, blendet den Hintergrund aus und gibt den Fokus an den Auslöse-Button zurück.
      */
     private close;
     /**

@@ -39,13 +39,14 @@ export declare class DrawerWidget extends BaseWidget {
     shortcutKey: string;
     private hasFooter;
     private asideElement?;
-    /**
-     * Öffnet den Drawer bei `persistent` auf großen Viewports und registriert den globalen Tastatur-Listener.
-     */
+    private releaseScope?;
+    private readonly display;
+    private readonly aria;
+    /** Registriert das `Escape`-Kürzel sowie das optionale `shortcutKey` über TanStack Hotkeys. */
+    constructor();
+    /** Öffnet den Drawer bei `persistent` auf großen Viewports. */
     connectedCallback(): void;
-    /**
-     * Entfernt den globalen Tastatur-Listener beim Entfernen aus dem DOM.
-     */
+    /** Gibt den exklusiven Scope beim Entfernen aus dem DOM frei. */
     disconnectedCallback(): void;
     /**
      * Öffnet den Drawer und löst `"drawer-open"` aus.
@@ -80,18 +81,17 @@ export declare class DrawerWidget extends BaseWidget {
      */
     protected updated(changedProperties: PropertyValues): void;
     /**
-     * Reagiert auf `Escape` und das optionale `shortcutKey` außerhalb von Eingabefeldern.
+     * Gibt an, ob der Drawer aktuell als modales Overlay ohne Dock-/Persistent-Modus geöffnet ist.
      *
-     * @param event Tastaturereignis auf `window`.
+     * @returns `true`, wenn der Drawer als überlagerndes Panel geöffnet ist.
      */
-    private handleWindowKeyDown;
+    private isOverlayMode;
     /**
-     * Prüft, ob das Tastaturereignis aus einem bearbeitbaren Element stammt.
+     * Normalisiert {@link shortcutKey} auf ein gültiges TanStack-Kürzel.
      *
-     * @param event Tastaturereignis.
-     * @returns `true`, wenn das Ziel ein Formularfeld oder `contentEditable` ist.
+     * @returns Normalisiertes Kürzel oder `undefined`.
      */
-    private isEditableEventTarget;
+    private getToggleShortcut;
     /**
      * Prüft bei Änderungen am `footer`-Slot, ob mindestens ein Element zugewiesen wurde.
      *

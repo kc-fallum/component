@@ -24,6 +24,10 @@ export declare class BottomSheetWidget extends BaseWidget {
     open: boolean;
     title: string;
     private dialogElement;
+    private releaseScope?;
+    private readonly formatForAria;
+    /** Schließt das geöffnete Bottom-Sheet per `Escape` im exklusiven Scope. */
+    protected handleEscape(): void;
     /**
      * Schließt das Bottom-Sheet, sofern es aktuell geöffnet ist, und versendet
      * das benutzerdefinierte Ereignis `"close"`.

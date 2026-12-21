@@ -1,36 +1,46 @@
+import { AppHotkey, Hotkey, PlatformHotkeys } from '@tanstack/lit-hotkeys';
 import { LitElement } from 'lit';
 /**
- * Widget (`<shortcut-widget>`), das ein Tastaturkürzel visuell darstellt und mithilfe des
- * {@link ShortcutController} automatisch den passenden Tastatur-Listener auf dem Fenster registriert.
+ * Widget (`<shortcut-widget>`), das ein Tastaturkürzel über {@link HotkeyController} registriert,
+ * plattformgerecht mit {@link FormatForDisplayController} anzeigt, `aria-keyshortcuts` via
+ * {@link FormatForAriaController} setzt und bei aktivem {@link hintOnly} Hinweise erst über
+ * {@link HotkeyHintController} einblendet.
  *
- * Löst das benutzerdefinierte Ereignis `"action"` (bubbling und composed) aus, sobald die
- * hinterlegte Tastenkombination gedrückt oder das Widget angeklickt wird.
- *
- * @property keys Tastenkombination für das Kürzel (z. B. `"Ctrl+K"`, `"Enter"` oder `"Escape"`), ausgewertet durch {@link ShortcutController}.
- * @property icon Optionale FontAwesome-Icon-Klasse (z. B. `"fa-solid fa-check"`), die links im Widget angezeigt wird.
- * @property label Optionaler Text, der rechts als Shortcut-Badge angezeigt wird (z. B. `"Strg+K"`).
+ * @property keys Tastenkombination als String (z. B. `"Mod+K"`, `"Enter"`, `"Escape"`).
+ * @property binding Strukturiertes Kürzel (Chord, Sequenz, Plattform-Objekt oder `AppHotkey`).
+ * @property scope Optionaler Hotkey-Scope.
+ * @property disabled Deaktiviert die Registrierung des Kürzels.
+ * @property hintOnly Zeigt das `<kbd>`-Badge nur während {@link HotkeyHintController} aktiv ist.
+ * @property icon Optionale FontAwesome-Icon-Klasse.
+ * @property label Optionaler Überschreibungstext für das Badge.
  */
 export declare class ShortcutWidget extends LitElement {
     static styles: import('lit').CSSResult;
     keys: string;
+    binding?: Hotkey | PlatformHotkeys<Hotkey> | AppHotkey | null;
+    scope?: string;
+    disabled: boolean;
+    hintOnly: boolean;
     icon: string;
     label: string;
-    /** Interner {@link ShortcutController}, der globale Tastatureingaben überwacht. */
-    private shortcutController;
+    private readonly display;
+    private readonly aria;
+    private readonly hint;
+    /** Registriert das Kürzel über {@link HotkeyController}. */
+    constructor();
     /**
-     * Bindet beim Einhängen ins DOM die konfigurierte Tastenkombination ({@link keys})
-     * im {@link ShortcutController}, sofern eine angegeben ist.
-     */
-    connectedCallback(): void;
-    /**
-     * Rendert den anklickbaren Shortcut-Container mit optionalem Icon, Standard-Slot und optionalem Badge-Label.
+     * Rendert das Widget mit `aria-keyshortcuts`, optionalem Icon, Slot und `<kbd>`-Badge.
      *
-     * @returns Das Lit-HTML-Template des Shortcut-Widgets.
+     * @returns Lit-Template des Shortcut-Widgets.
      */
     render(): import('lit-html').TemplateResult<1>;
     /**
-     * Sendet das benutzerdefinierte Ereignis `"action"` an übergeordnete Komponenten.
+     * Liefert die aktive Bindung aus {@link binding} oder dem normalisierten {@link keys}-Attribut.
+     *
+     * @returns Effektives Tastaturkürzel oder `undefined`.
      */
+    private resolveBinding;
+    /** Sendet das `"action"`-Event an übergeordnete Komponenten. */
     private triggerAction;
 }
 declare global {

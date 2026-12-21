@@ -26,10 +26,14 @@ export declare class FormWidget extends LitElement {
     private slotForm;
     private dialogElement;
     private modalElement;
+    private releaseScope?;
+    private readonly formatForAria;
     /**
-     * Initialisiert Formularwerte und prüft Slot-Inhalte beim Einhängen ins DOM.
+     * Initialisiert Formularwerte, aktiviert den exklusiven Hotkey-Scope und prüft Slot-Inhalte.
      */
     connectedCallback(): void;
+    /** Gibt den exklusiven Hotkey-Scope beim Entfernen aus dem DOM frei. */
+    disconnectedCallback(): void;
     /**
      * Öffnet das `<dialog>`-Element nach dem ersten Rendern modal und setzt den Fokus auf den Modal-Container.
      */

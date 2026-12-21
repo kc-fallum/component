@@ -13,9 +13,9 @@ interface Data {
     description: string;
 }
 /**
- * Stellt eine Suchleiste (`search-bar`) mit direkter Texteingabe, Tastaturkürzel (`Strg+K`),
+ * Stellt eine Suchleiste (`search-bar`) mit direkter Texteingabe, Tastaturkürzel (`Mod+K`),
  * optionalem Ergebnis-Dropdown und Tastaturnavigation (Pfeiltasten, Enter, Escape) dar.
- * Erweitert {@link BaseWidget} und nutzt {@link TextInput} sowie {@link ShortcutController}.
+ * Erweitert {@link BaseWidget} und nutzt {@link TextInput} sowie `@tanstack/lit-hotkeys`.
  *
  * @property data Durchsuchbare Datenliste, aus der bei Eingabe passende Einträge gefiltert werden.
  * @property showResults Gibt an, ob gefilterte Treffer direkt als Dropdown unterhalb der Suchleiste angezeigt werden.
@@ -36,10 +36,9 @@ export declare class SearchWidget extends BaseWidget {
     private lastData;
     private cachedFilteredData;
     /**
-     * Initialisiert die Suchleiste und registriert über den {@link ShortcutController}
-     * die Escape-Taste zum Schließen des geöffneten Ergebnis-Dropdowns.
+     * Schließt das geöffnete Ergebnis-Dropdown beim Drücken von `Escape` und setzt die Auswahl zurück.
      */
-    constructor();
+    protected closeDropdown(): void;
     /**
      * Registriert beim Einhängen ins DOM einen globalen Klick-Listener,
      * damit das Dropdown bei Klicks außerhalb der Suchleiste geschlossen wird.

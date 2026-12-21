@@ -7,7 +7,7 @@ import { BaseWidget } from '../../compositores/base.widget';
  *
  * @property icon Optionales FontAwesome-Icon (Standard: `"fa-triangle-exclamation"`).
  * @property title Überschrift der Anzeige.
- * @property description Beschreibungstext; ein führendes `"Error:"`-Präfix wird entfernt.
+ * @property description Beschreibungstext mit Hinweis zur Behebung.
  */
 export declare class ErrorWidget extends BaseWidget {
     static styles: import('lit').CSSResult[];

@@ -96,7 +96,7 @@ export declare class FileManagerWidget extends LitElement {
     private renderGridView;
     /**
      * Rendert die Pfad-Navigation im Kopfbereich: Im Hauptverzeichnis wird ein kurzer Hinweistext
-     * angezeigt, in Unterverzeichnissen eine klickbare Breadcrumb-Leiste ab `root`.
+     * angezeigt, in Unterverzeichnissen eine klickbare Breadcrumb-Leiste ab dem Hauptverzeichnis.
      *
      * @returns Das Lit-HTML-Template der Pfad-Navigation.
      */
