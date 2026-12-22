@@ -102,6 +102,13 @@ export declare class TableWidget extends BaseWidget {
     private resizeObserver?;
     private hasMeasuredWidth;
     /**
+     * Ermittelt die aktuell verfügbare Breite in Pixeln; fällt vor dem ersten Light-DOM-Render
+     * auf die Breite des Elternelements zurück, falls das Host-Element noch Breite `0` hat.
+     *
+     * @returns Gemessene Breite in Pixeln.
+     */
+    private measureAvailableWidth;
+    /**
      * Startet die Container-Breitenbeobachtung über `ResizeObserver`, um zwischen Desktop- und
      * Mobilansicht anhand des tatsächlich verfügbaren Platzes umzuschalten.
      */
@@ -111,11 +118,11 @@ export declare class TableWidget extends BaseWidget {
      */
     disconnectedCallback(): void;
     /**
-     * Bewertet den Ansichtsmodus neu, wenn sich {@link mobileBreakpoint} ändert.
+     * Bewertet den Ansichtsmodus vor dem Rendern neu, wenn sich {@link mobileBreakpoint} ändert.
      *
      * @param changedProperties Geänderte Eigenschaften der Komponente.
      */
-    protected updated(changedProperties: PropertyValues<this>): void;
+    protected willUpdate(changedProperties: PropertyValues<this>): void;
     /**
      * Berechnet den wirksamen Container-Breakpoint in Pixeln. Ist {@link mobileBreakpoint} gesetzt,
      * wird dieser Wert verwendet; andernfalls `48rem` skaliert mit der aktuellen Basis-Schriftgröße.
