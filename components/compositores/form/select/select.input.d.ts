@@ -29,9 +29,26 @@ export declare class SelectWidget extends BaseInput {
     multiple: boolean;
     placeholder: string;
     embedded: boolean;
+    private mediaQuery;
     private isOpen;
     private searchQuery;
+    private useBottomSheet;
     private dropdownEl?;
+    /**
+     * Registriert beim Einhängen ins DOM den Media-Query-Listener für den Wechsel
+     * zwischen Desktop-Popover und mobilem Bottom-Sheet.
+     */
+    connectedCallback(): void;
+    /**
+     * Entfernt beim Aushängen aus dem DOM den registrierten Media-Query-Listener.
+     */
+    disconnectedCallback(): void;
+    /**
+     * Aktualisiert die Darstellungsart für das Auswahlmenü bei Änderungen der Media-Query.
+     *
+     * @param e Das auslösende MediaQueryListEvent.
+     */
+    private handleMediaChange;
     /**
      * Rendert die Auswahlschaltfläche mit der aktuellen Auswahlzusammenfassung
      * sowie im geöffneten Zustand das Dropdown-Menü über {@link renderDropdown}.

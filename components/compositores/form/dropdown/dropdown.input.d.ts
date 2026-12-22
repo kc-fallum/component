@@ -12,7 +12,7 @@ export interface DropdownItem {
 }
 /**
  * Stellt ein Dropdown-Eingabefeld auf Basis von {@link BaseInput} dar.
- * Zeigt auf Desktop-Geräten ein Popover-Menü und auf mobilen Geräten (bis 768 px Breite)
+ * Zeigt auf Desktop-Geräten ein Popover-Menü und auf schmalen Ansichten oder Touch-Geräten
  * ein Bottom-Sheet zur Auswahl eines {@link DropdownItem} an und unterstützt Tastaturnavigation
  * sowie inkrementelle Buchstabensuche.
  *
@@ -25,10 +25,10 @@ export declare class DropdownInput extends BaseInput {
     label: string;
     items: DropdownItem[];
     embedded: boolean;
+    private mediaQuery;
     private isOpen;
     private isMobileView;
     private menuEl;
-    private mediaQuery;
     private searchString;
     private searchTimeout?;
     private activeIndex;

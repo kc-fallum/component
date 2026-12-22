@@ -29,8 +29,8 @@ export interface Badge {
  * aus {@link Badge}-Elementen sowie optionale Slot-Inhalte verwaltet.
  *
  * Auf Desktop-Ansichten werden die Badges direkt nebeneinander angezeigt und bei Platzmangel
- * über eine Ein-/Ausklapp-Schaltfläche zugänglich gemacht. Auf mobilen Ansichten (ab 768 px
- * Breite abwärts) öffnen sich die Badges stattdessen in einem Bottom-Sheet.
+ * über eine Ein-/Ausklapp-Schaltfläche zugänglich gemacht. Bei einer Container-Breite unter
+ * 40 rem öffnen sich die Badges stattdessen in einem Bottom-Sheet.
  * Erweitert {@link BaseWidget}.
  *
  * @property badges Liste der darzustellenden {@link Badge}-Einträge.
@@ -50,14 +50,15 @@ export declare class ActionBar extends BaseWidget {
     private hasOverflow;
     private badgesDesktopEl?;
     private resizeObserver?;
+    private hostResizeObserver?;
+    private hasMeasuredWidth;
     /**
-     * Registriert den Fenster-Resize-Listener, sobald die Komponente ins DOM eingehängt wird,
-     * um zwischen Desktop- und Mobilansicht umschalten zu können.
+     * Richtet beim Einhängen ins DOM einen ResizeObserver auf dem Host-Element ein,
+     * um anhand der Container-Breite zwischen Desktop- und Mobilansicht umzuschalten.
      */
     connectedCallback(): void;
     /**
-     * Trennt den ResizeObserver und entfernt den Fenster-Resize-Listener,
-     * wenn die Komponente aus dem DOM entfernt wird.
+     * Trennt alle ResizeObserver, wenn die Komponente aus dem DOM entfernt wird.
      */
     disconnectedCallback(): void;
     /**
@@ -98,10 +99,13 @@ export declare class ActionBar extends BaseWidget {
      */
     private onClick;
     /**
-     * Aktualisiert bei Größenänderungen des Browserfensters den Mobil-Status,
-     * schließt beim Wechsel auf Desktop das mobile Menü und prüft den Überlauf neu.
+     * Aktualisiert den Mobil-Status anhand der aktuellen Breite des Host-Elements mit einem
+     * rem-skalierten Schwellenwert von 40 rem und 8 px Hysterese gegen Flackern am Umbruchpunkt.
+     * Schließt beim Wechsel auf Desktop das mobile Menü und prüft den Überlauf neu.
+     *
+     * @param width - Aktuelle Breite des Host-Elements in Pixeln.
      */
-    private handleResize;
+    private updateMobileState;
 }
 declare global {
     interface HTMLElementTagNameMap {

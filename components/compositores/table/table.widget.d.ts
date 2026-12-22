@@ -1,4 +1,4 @@
-import { TemplateResult } from 'lit';
+import { PropertyValues, TemplateResult } from 'lit';
 import { BaseWidget } from '../base.widget';
 /**
  * Optische Darstellungsvarianten der Tabellenkomponente {@link TableWidget}.
@@ -61,8 +61,10 @@ export interface TableColumn<T = TableItem> {
  *
  * Rendert im Light DOM, unterstützt deklarative Spaltendefinitionen ({@link TableColumn}),
  * frei definierbare Zeilen-Templates ({@link renderRow}), spaltenweise Sortierung über
- * {@link tableUtils}, eine responsive Mobilansicht (automatisch über {@link ListComponent} oder
- * individuell über {@link renderMobile}) sowie optionale Aktionszeilen im Kopf- oder Fußbereich.
+ * {@link tableUtils}, containerbasierte Umschaltung auf die Mobilansicht (automatisch über
+ * {@link ListComponent} oder individuell über {@link renderMobile}) sowie optionale Aktionszeilen
+ * im Kopf- oder Fußbereich. Es wird jeweils nur die aktive Ansicht (Desktop-Tabelle oder
+ * Mobilansicht) im DOM gerendert.
  *
  * Ausgelöste Ereignisse:
  * - `"sort-change"`: Nach Klick oder Tastaturaktivierung einer sortierbaren Spalte.
@@ -77,6 +79,7 @@ export interface TableColumn<T = TableItem> {
  * @property renderRow Optionale Funktion zum individuellen Rendern der Zellen einer Desktop-Tabellenzeile.
  * @property renderMobile Optionale Funktion zum individuellen Rendern eines Eintrags in der Mobilansicht.
  * @property action Optionales Aktions-Template, das im Tabellenkopf (`"header"`) oder -fuß (`"footer"`) eingeblendet wird.
+ * @property mobileBreakpoint Optionale Container-Breite in Pixeln, unterhalb der die Mobilansicht gerendert wird (Standard: `48rem`).
  */
 export declare class TableWidget extends BaseWidget {
     static styles: import('lit').CSSResult[];
@@ -91,8 +94,42 @@ export declare class TableWidget extends BaseWidget {
         template: TemplateResult;
         position?: "header" | "footer";
     };
+    mobileBreakpoint?: number;
     /** Aktueller interner Sortierzustand aus Spaltenschlüssel und Sortierrichtung. */
     private sortConfig;
+    /** Kennzeichnet anhand der gemessenen Container-Breite, ob die Mobilansicht aktiv ist. */
+    private isMobileView;
+    private resizeObserver?;
+    private hasMeasuredWidth;
+    /**
+     * Startet die Container-Breitenbeobachtung über `ResizeObserver`, um zwischen Desktop- und
+     * Mobilansicht anhand des tatsächlich verfügbaren Platzes umzuschalten.
+     */
+    connectedCallback(): void;
+    /**
+     * Beendet die Container-Breitenbeobachtung beim Entfernen aus dem DOM.
+     */
+    disconnectedCallback(): void;
+    /**
+     * Bewertet den Ansichtsmodus neu, wenn sich {@link mobileBreakpoint} ändert.
+     *
+     * @param changedProperties Geänderte Eigenschaften der Komponente.
+     */
+    protected updated(changedProperties: PropertyValues<this>): void;
+    /**
+     * Berechnet den wirksamen Container-Breakpoint in Pixeln. Ist {@link mobileBreakpoint} gesetzt,
+     * wird dieser Wert verwendet; andernfalls `48rem` skaliert mit der aktuellen Basis-Schriftgröße.
+     *
+     * @returns Breakpoint in Pixeln.
+     */
+    private getEffectiveMobileBreakpoint;
+    /**
+     * Aktualisiert {@link isMobileView} anhand der gemessenen Container-Breite mit Hysterese,
+     * damit Größenänderungen nahe der Schwelle kein mehrfaches Umschalten auslösen.
+     *
+     * @param width Aktuelle innere Breite des Host-Containers in Pixeln.
+     */
+    private updateViewportMode;
     /**
      * Rendert die Tabelle für Desktop- und Mobilansichten inklusive Sortierung über {@link tableUtils.sort},
      * Kopfzeile, Datenzeilen, optionaler Aktionszeile und mobiler Listenansicht.

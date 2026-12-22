@@ -45,6 +45,13 @@ export declare class LineChart extends BaseChart {
      */
     protected getContainerWidth(): string;
     /**
+     * Passt die Sichtbarkeit der X-Achsenbeschriftungen dynamisch an die aktuelle
+     * Container-Breite an und aktualisiert die bestehende Chart-Instanz ohne Animation.
+     *
+     * @param width - Aktuelle Breite des Diagramm-Containers in Pixeln.
+     */
+    protected onContainerResize(width: number): void;
+    /**
      * Erstellt die Chart.js-Konfiguration für das Liniendiagramm inklusive Achsen, deutsch
      * formatierter Tooltips, {@link averageLinePlugin}, eines Synchronisations-Plugins für
      * {@link icons} sowie aufgelöster Farben über {@link getCSSVariable} und {@link BaseChart.applyColors}.

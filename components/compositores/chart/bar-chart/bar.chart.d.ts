@@ -40,6 +40,13 @@ export declare class BarChart extends BaseChart {
      */
     protected getContainerWidth(): string;
     /**
+     * Passt die Sichtbarkeit der Kategorie-Achsenbeschriftungen dynamisch an die aktuelle
+     * Container-Breite an und aktualisiert die bestehende Chart-Instanz ohne Animation.
+     *
+     * @param width - Aktuelle Breite des Diagramm-Containers in Pixeln.
+     */
+    protected onContainerResize(width: number): void;
+    /**
      * Erstellt die Chart.js-Konfiguration für das Balkendiagramm inklusive Ausrichtung,
      * Stapelung, Achsen-Obergrenze, {@link averageLinePlugin} sowie aufgelösten Theme-Farben
      * über {@link getCSSVariable} und {@link BaseChart.applyColors}.

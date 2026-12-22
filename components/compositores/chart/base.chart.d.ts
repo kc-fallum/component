@@ -35,15 +35,18 @@ export declare abstract class BaseChart extends LitElement {
     options: RenderOptions;
     colors: string[];
     protected canvasElement: HTMLCanvasElement;
+    protected scrollWrapperElement?: HTMLElement;
     protected chartInstance?: Chart;
+    private containerResizeObserver?;
     /**
      * Baut die Chart.js-Instanz bei erneutem Einhängen in das DOM wieder auf,
-     * sofern bereits gerendert wurde und keine aktive Instanz besteht.
+     * sofern bereits gerendert wurde und keine aktive Instanz besteht, und startet
+     * die Größenbeobachtung des Containers neu.
      */
     connectedCallback(): void;
     /**
-     * Zerstört die aktive Chart.js-Instanz beim Entfernen der Komponente aus dem DOM,
-     * um Speicherlecks und verwaiste Event-Listener zu vermeiden.
+     * Trennt den Container-ResizeObserver und zerstört die aktive Chart.js-Instanz beim
+     * Entfernen der Komponente aus dem DOM, um Speicherlecks und verwaiste Listener zu vermeiden.
      */
     disconnectedCallback(): void;
     /**
@@ -55,9 +58,22 @@ export declare abstract class BaseChart extends LitElement {
      */
     render(): import('lit-html').TemplateResult<1>;
     /**
-     * Initialisiert die Chart.js-Instanz unmittelbar nach dem ersten Rendern des Canvas.
+     * Initialisiert die Chart.js-Instanz unmittelbar nach dem ersten Rendern des Canvas
+     * und startet die Größenbeobachtung des Scroll-Containers.
      */
     protected firstUpdated(): void;
+    /**
+     * Richtet einen ResizeObserver auf dem Scroll-Wrapper ein und meldet positive
+     * Breitenänderungen an den geschützten Hook {@link onContainerResize}.
+     */
+    private observeContainerResize;
+    /**
+     * Erweiterungspunkt für abgeleitete Diagramm-Komponenten, der bei Größenänderungen
+     * des Diagramm-Containers aufgerufen wird.
+     *
+     * @param _width - Aktuelle Breite des Scroll-Containers in Pixeln.
+     */
+    protected onContainerResize(_width: number): void;
     /**
      * Prüft, ob sich {@link options} oder {@link colors} inhaltlich geändert haben und
      * die Chart.js-Instanz deshalb vollständig neu erstellt werden muss.

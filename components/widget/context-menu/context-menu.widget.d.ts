@@ -2,10 +2,10 @@ import { LitElement, PropertyValues } from 'lit';
 /**
  * Kontextmenü-Komponente (`context-menu-widget`) zur Anzeige von Aktionen über einen Icon-Button.
  *
- * Auf Desktop-Ansichten (Breite über 768 px) wird das Menü als manuelles Popover relativ zur
- * Auslöser-Schaltfläche positioniert. Auf schmalen Bildschirmen (bis 768 px) öffnet sich
- * stattdessen ein {@link BottomSheetWidget}. Die eigentlichen Menüeinträge werden über den
- * Standard-Slot übergeben.
+ * Auf Desktop-Ansichten (ab `30em` Breite mit feinem Zeiger) wird das Menü als manuelles Popover
+ * relativ zur Auslöser-Schaltfläche positioniert. Auf schmalen Bildschirmen (`width < 30em`) oder
+ * bei grober Zeigereingabe (`pointer: coarse`) öffnet sich stattdessen ein {@link BottomSheetWidget}.
+ * Die eigentlichen Menüeinträge werden über den Standard-Slot übergeben.
  *
  * @property icon FontAwesome-Icon-Klassen für die Auslöser-Schaltfläche.
  * @property title Überschrift des mobilen {@link BottomSheetWidget}.
@@ -18,9 +18,9 @@ export declare class ContextMenuWidget extends LitElement {
     title: string;
     variant: "ghost" | "outline" | "full";
     open: boolean;
+    private mediaQuery;
     private isMobileView;
     private menuEl?;
-    private mediaQuery;
     /**
      * Registriert beim Einhängen ins DOM globale Listener für Klicks außerhalb des Menüs
      * sowie den Wechsel zwischen Desktop- und Mobilansicht.
@@ -51,8 +51,8 @@ export declare class ContextMenuWidget extends LitElement {
      */
     private handleDocumentClick;
     /**
-     * Aktualisiert den internen Mobil-Zustand, wenn der Viewport-Breakpoint von 768 px
-     * überschritten oder unterschritten wird.
+     * Aktualisiert den internen Mobil-Zustand, wenn sich die Viewport-Breite (`width < 30em`)
+     * oder die Zeigerart (`pointer: coarse`) ändert.
      *
      * @param e Das Änderungs-Event der registrierten Media-Query.
      */

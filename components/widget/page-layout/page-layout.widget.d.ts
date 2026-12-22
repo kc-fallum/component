@@ -5,15 +5,15 @@ import { LitElement } from 'lit';
  * Bietet folgende benannte Slots sowie den Standard-Slot:
  * - `sidebar` – optionale Seitenleiste
  * - `badge` – optionales Abzeichen oder Symbol links neben dem Seitentitel
- * - `header-actions` – Aktions-Schaltflächen im Kopfbereich (ab 500 px Breite sichtbar)
- * - `mobile-action` – kompakte Aktion rechts im Kopfbereich für schmale Ansichten bis 768 px Breite
+ * - `header-actions` – Aktions-Schaltflächen im Kopfbereich (ab `31.25rem` Container-Breite sichtbar)
+ * - `mobile-action` – kompakte Aktion rechts im Kopfbereich für schmale Ansichten unter `48rem` Container-Breite
  * - `main` – Hauptinhalt der Seite
  * - Standard-Slot – zusätzlicher Inhalt unterhalb von `main`
  * - `footer` – optionaler eigener Footer (Standardinhalt: {@link FooterWidget}, ausblendbar über `hideFooter`)
  * - `drawer` – optionaler rechts angedockter Split-View-Drawer (z. B. {@link DrawerWidget})
- * - `fab` – schwebender Aktions-Button unten rechts für schmale Ansichten unter 500 px Breite
+ * - `fab` – schwebender Aktions-Button unten rechts für schmale Ansichten unter `31.25rem` Container-Breite
  *
- * Das Umschalten zwischen `header-actions` und `fab` erfolgt rein über CSS-Mediaqueries.
+ * Das Umschalten zwischen `header-actions` und `fab` erfolgt rein über CSS-Container-Queries.
  *
  * @property title Hauptüberschrift im Kopfbereich der Seite.
  * @property description Optionale Unterüberschrift bzw. Kurzbeschreibung unterhalb des Titels.

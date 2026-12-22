@@ -5,8 +5,9 @@ import { LitElement, PropertyValues } from 'lit';
 export type TooltipPosition = "top" | "bottom" | "left" | "right";
 /**
  * Tooltip-Komponente (`<tooltip-widget>`) zur Anzeige von Hinweistexten oder eigenen
- * Slot-Inhalten über ein natives Popover. Öffnet und schließt automatisch bei Mausbewegung,
- * Fokuswechsel oder Klick und positioniert die Popover-Box mit CSS Anchor Positioning.
+ * Slot-Inhalten über ein natives Popover. Öffnet und schließt bei Mauszeiger-Bewegung,
+ * Fokuswechsel oder Klick, schließt zusätzlich per `Escape` sowie bei Klick außerhalb
+ * und positioniert die Popover-Box mit CSS Anchor Positioning.
  *
  * @property text Anzuzeigender Hinweistext; bleibt er leer, wird stattdessen der Standard-Slot gerendert.
  * @property position Gewünschte Seite des Auslösers, an der der Tooltip gemäß {@link TooltipPosition} erscheint.
@@ -21,12 +22,45 @@ export declare class TooltipWidget extends LitElement {
     open?: boolean;
     private tooltipEl;
     /**
+     * Registriert beim Einhängen ins DOM globale Listener zum Schließen bei Klick außerhalb
+     * oder beim Drücken der `Escape`-Taste.
+     */
+    connectedCallback(): void;
+    /**
+     * Entfernt alle globalen Event-Listener beim Aushängen der Komponente.
+     */
+    disconnectedCallback(): void;
+    /**
      * Rendert den interaktiven Auslöser (Standard-Icon oder `trigger`-Slot) sowie die
      * manuell gesteuerte Popover-Box mit Hinweistext bzw. Standard-Slot und Pfeil.
      *
      * @returns Das gerenderte Lit-Template des Tooltips.
      */
     render(): import('lit-html').TemplateResult<1>;
+    /**
+     * Öffnet den Tooltip beim Überfahren mit der Maus, ohne Touch-Eingaben doppelt auszulösen.
+     *
+     * @param e Das Pointer-Event beim Betreten des Auslösers.
+     */
+    private handlePointerEnter;
+    /**
+     * Schließt den Tooltip beim Verlassen des Auslösers mit der Maus.
+     *
+     * @param e Das Pointer-Event beim Verlassen des Auslösers.
+     */
+    private handlePointerLeave;
+    /**
+     * Schließt den geöffneten Tooltip, sobald außerhalb der Komponente geklickt wird.
+     *
+     * @param e Das auf `document` ausgelöste Klick-Event.
+     */
+    private handleDocumentClick;
+    /**
+     * Schließt den geöffneten Tooltip beim Drücken der `Escape`-Taste.
+     *
+     * @param e Das globale Tastatur-Event.
+     */
+    private handleKeydown;
     /**
      * Synchronisiert den Zustand des nativen Popover-Elements mit der Eigenschaft `open`
      * und zeigt es bei geöffnetem Zustand an.
