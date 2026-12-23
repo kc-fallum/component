@@ -4,11 +4,13 @@ import { LitElement } from 'lit';
  *
  * @property id Optionale eindeutige Kennung des Eintrags für effizientes Listen-Rendering.
  * @property icon CSS-Klassenname des angezeigten Icons (z. B. eine FontAwesome-Klasse).
+ * @property label Optionales zugängliches Label für den Aktions-Button.
  * @property action Rückruffunktion, die beim Anklicken des Aktions-Buttons ausgeführt wird.
  */
 export interface TabWidgetItem {
     id?: string;
     icon: string;
+    label?: string;
     action: () => void;
 }
 /**
@@ -20,6 +22,7 @@ export interface TabWidgetItem {
  * @property items Liste der verfügbaren Aktionen, die im aufgeklappten Menü angezeigt werden.
  * @property icon Icon-Klasse des Haupt-Buttons im geschlossenen Zustand.
  * @property openIcon Icon-Klasse des Haupt-Buttons im geöffneten Zustand.
+ * @property label Zugängliche Beschriftung des Auslöse-Buttons.
  * @property open Steuert, ob das Aktionsmenü aktuell aufgeklappt ist.
  */
 export declare class TabWidget extends LitElement {
@@ -27,6 +30,7 @@ export declare class TabWidget extends LitElement {
     items: TabWidgetItem[];
     icon: string;
     openIcon: string;
+    label: string;
     open: boolean;
     private triggerBtn?;
     /**

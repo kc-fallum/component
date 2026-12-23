@@ -27,6 +27,7 @@ type Variant = "ghost" | "primary";
  * @property className Zusätzliche CSS-Klassen für den inneren Karten-Container.
  * @property variant Optische Darstellungsvariante der Karte (`"primary"` oder `"ghost"`).
  * @property image Optionale Bild-URL für das Titelbild oberhalb der Kopfzeile.
+ * @property headingLevel Semantische Überschriften-Ebene (`2`, `3` oder `4`, Standard: `2`) für den Kartentitel.
  */
 export declare class CardWidget extends BaseWidget {
     static styles: import('lit').CSSResult[];
@@ -36,12 +37,19 @@ export declare class CardWidget extends BaseWidget {
     className: string;
     variant: Variant;
     image?: string;
+    headingLevel: 2 | 3 | 4;
     /**
      * Rendert den Karten-Container samt optionalem Titelbild, Kopfzeile, Inhaltsbereich und Fußzeile.
      *
      * @returns Das Lit-HTML-Template der Karte.
      */
     render(): import('lit-html').TemplateResult<1>;
+    /**
+     * Rendert den Kartentitel in der konfigurierten Überschriften-Ebene (`<h2>`, `<h3>` oder `<h4>`).
+     *
+     * @returns Das HTML-Template der Überschrift.
+     */
+    private renderTitle;
 }
 declare global {
     interface HTMLElementTagNameMap {
