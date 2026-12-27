@@ -1,13 +1,11 @@
 import { ChartConfiguration } from 'chart.js';
 import { BaseChart } from '../base.chart';
+import { LineChartType } from '../line-chart/types';
 /**
- * Darstellungsart des Flächendiagramms ({@link AreaChart}):
- * - `"default"`: Geglättete Kurve.
- * - `"step"`: Gestufter Linienverlauf.
- * - `"linear"`: Gerade Verbindungen ohne Kurvenglättung.
- * - `"stacked"`: Gestapelte Datenreihen entlang beider Achsen.
+ * Darstellungsart des Flächendiagramms ({@link AreaChart}).
+ * Erweitert {@link LineChartType} um gestapelte Datenreihen (`"stacked"`).
  */
-type AreaChartType = "default" | "step" | "linear" | "stacked";
+type AreaChartType = LineChartType | "stacked";
 /**
  * Stellt ein Flächendiagramm (`area-chart`) auf Basis eines Chart.js-Liniendiagramms dar.
  * Erweitert {@link BaseChart} und unterstützt geglättete, lineare, gestufte sowie gestapelte

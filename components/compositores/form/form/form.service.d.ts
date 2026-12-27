@@ -8,7 +8,7 @@ import { FormWidget } from './form.widget';
  * @property appearance Farbliche Gewichtung des Buttons (`"primary"`, `"secondary"` oder `"destructive"`).
  * @property variant Visuelle Stilvariante des Buttons (`"full"`, `"outline"`, `"underline"` oder `"ghost"`).
  */
-export interface SubmitButtonOptions {
+interface SubmitButtonOptions {
     appearance?: ButtonAppearance;
     variant?: ButtonVariant;
 }
@@ -16,7 +16,7 @@ export interface SubmitButtonOptions {
  * Asynchroner Submit-Handler für {@link BaseFormBuilder.onSubmit}.
  * Gibt bei Fehlern optional eine Fehlermeldung zurück, die per Constraint Validation API am Submit-Button angezeigt wird.
  */
-export type FormSubmitHandler = (result: FormResult) => Promise<void | string>;
+type FormSubmitHandler = (result: FormResult) => Promise<void | string>;
 /**
  * Verwaltet aktuell geöffnete {@link FormWidget}-Instanzen global,
  * damit jeweils nur ein Dialog aktiv im DOM liegt.
@@ -44,7 +44,7 @@ export declare class FormService {
  * Basisklasse zum Aufbauen und Anzeigen von Dialog- und Modalformularen
  * auf Basis von {@link FormWidget} und {@link FormService}.
  */
-export declare abstract class BaseFormBuilder {
+declare abstract class BaseFormBuilder {
     protected _title: string;
     protected _body: string;
     protected cancelLabel: string;
@@ -268,3 +268,4 @@ export declare class MessageForm extends BaseFormBuilder {
         notify?: boolean;
     }): Promise<string | null>;
 }
+export {};

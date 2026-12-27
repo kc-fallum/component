@@ -1,7 +1,11 @@
 import { PropertyValues } from 'lit';
 import { BaseInput } from '../base.input';
-type Variant = "slider" | "range";
-type Orientation = "horizontal" | "vertical";
+/** Betriebsmodus des Schiebereglers: Einzelwert (`"slider"`) oder Wertebereich (`"range"`). */
+export type SliderVariant = "slider" | "range";
+/** Ausrichtung des Schiebereglers (`"horizontal"` oder `"vertical"`). */
+export type SliderOrientation = "horizontal" | "vertical";
+type Variant = SliderVariant;
+type Orientation = SliderOrientation;
 /**
  * Schieberegler-Komponente auf Basis von {@link BaseInput}.
  * Unterstützt Einzelwert- (`"slider"`) und Bereichsauswahl (`"range"`), horizontale oder vertikale

@@ -13,6 +13,7 @@ import { BaseWidget } from '../../base.widget';
  * @property value Aktueller numerischer Wert des Steppers.
  * @property label Optionale Überschrift oberhalb der Eingabegruppe.
  * @property description Optionale ergänzende Kurzbeschreibung neben der Überschrift.
+ * @property disabled Deaktiviert Eingabefeld und Plus-/Minus-Schaltflächen.
  */
 export declare class StepperWidget extends BaseWidget {
     static styles: import('lit').CSSResult[];
@@ -22,6 +23,7 @@ export declare class StepperWidget extends BaseWidget {
     value: number;
     label: string;
     description: string;
+    disabled: boolean;
     /**
      * Wandelt den aktuellen Wert `value` zuverlässig in eine Zahl um.
      *

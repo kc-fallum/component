@@ -1,9 +1,11 @@
 import { PropertyValues } from 'lit';
 import { BaseWidget } from '../../base.widget';
+import { ButtonAppearance } from '../../form/button/button.input';
 /**
  * Visuelle Darstellungsvariante für ein einzelnes {@link Badge} im inaktiven Zustand.
+ * Erweitert {@link ButtonAppearance} um `"outline"`.
  */
-export type Variant = "primary" | "secondary" | "destructive" | "outline";
+export type Variant = ButtonAppearance | "outline";
 /**
  * Auswahlmodus der {@link ActionBar}:
  * - `"single"`: Es kann immer nur ein Badge gleichzeitig aktiv sein.

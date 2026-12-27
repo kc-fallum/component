@@ -1,3 +1,4 @@
+import { SliderOrientation, SliderVariant } from '../components/compositores/form/slider/slider.input';
 /**
  * Definiert die verfügbaren Eingabefeld-Typen für dynamisch aufgebaute Modale und Formulare.
  *
@@ -70,19 +71,14 @@ export interface CalendarOptions {
 }
 /**
  * Optionen für einen Schieberegler ({@link InputType.SLIDER}).
+ * Erweitert {@link StepperOptions} um Darstellungsart und Ausrichtung.
  *
- * @property min Minimalwert des Schiebereglers.
- * @property max Maximalwert des Schiebereglers.
- * @property step Schrittweite der einstellbaren Werte.
  * @property variant Darstellungsart als Einzelwert-Regler (`"slider"`) oder Bereichsregler (`"range"`).
  * @property orientation Ausrichtung des Reglers (`"horizontal"` oder `"vertical"`).
  */
-export interface SliderOptions {
-    min?: number;
-    max?: number;
-    step?: number;
-    variant?: "slider" | "range";
-    orientation?: "horizontal" | "vertical";
+export interface SliderOptions extends StepperOptions {
+    variant?: SliderVariant;
+    orientation?: SliderOrientation;
 }
 /**
  * Optionen für eine Formular-Schaltfläche ({@link InputType.BUTTON}).
