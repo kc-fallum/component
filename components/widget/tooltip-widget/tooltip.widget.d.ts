@@ -1,3 +1,4 @@
+import { HotkeyController } from '@tanstack/lit-hotkeys';
 import { LitElement, PropertyValues } from 'lit';
 /**
  * Erlaubte Platzierungsrichtungen eines {@link TooltipWidget} relativ zu seinem Auslöser.
@@ -22,12 +23,15 @@ export declare class TooltipWidget extends LitElement {
     open?: boolean;
     private tooltipEl;
     /**
-     * Registriert beim Einhängen ins DOM globale Listener zum Schließen bei Klick außerhalb
-     * oder beim Drücken der `Escape`-Taste.
+     * Registriert `Escape` über {@link HotkeyController} zum Schließen des geöffneten Tooltips.
+     */
+    protected readonly closeHotkey: HotkeyController<"Escape">;
+    /**
+     * Registriert beim Einhängen ins DOM den globalen Listener zum Schließen bei Klick außerhalb.
      */
     connectedCallback(): void;
     /**
-     * Entfernt alle globalen Event-Listener beim Aushängen der Komponente.
+     * Entfernt den globalen Klick-Listener beim Aushängen der Komponente.
      */
     disconnectedCallback(): void;
     /**
@@ -55,12 +59,6 @@ export declare class TooltipWidget extends LitElement {
      * @param e Das auf `document` ausgelöste Klick-Event.
      */
     private handleDocumentClick;
-    /**
-     * Schließt den geöffneten Tooltip beim Drücken der `Escape`-Taste.
-     *
-     * @param e Das globale Tastatur-Event.
-     */
-    private handleKeydown;
     /**
      * Synchronisiert den Zustand des nativen Popover-Elements mit der Eigenschaft `open`
      * und zeigt es bei geöffnetem Zustand an.

@@ -1,4 +1,5 @@
 import { LitElement } from 'lit';
+import { ButtonAppearance, ButtonState, ButtonVariant } from '../../form/button/button.input';
 import { FormItem } from '../../../../types/form.types';
 /**
  * Zentrales Dialog-Widget für Modal- und Nachrichtenformulare.
@@ -8,6 +9,10 @@ import { FormItem } from '../../../../types/form.types';
  * @property body Beschreibungstext des Dialogs.
  * @property cancelLabel Beschriftung des Abbrechen-Buttons.
  * @property submitLabel Beschriftung des Bestätigen-Buttons.
+ * @property submitAppearance Farbliche Gewichtung des Bestätigen-Buttons (`"primary"`, `"secondary"` oder `"destructive"`).
+ * @property submitVariant Visuelle Stilvariante des Bestätigen-Buttons (`"full"`, `"outline"`, `"underline"` oder `"ghost"`).
+ * @property submitState Aktueller Zustand des Bestätigen-Buttons (`"default"`, `"loading"`, `"success"`, `"error"` oder `"disabled"`).
+ * @property errorMessage Fehlermeldung, die über die Constraint Validation API unterhalb des Bestätigen-Buttons angezeigt wird.
  * @property height Optionale feste CSS-Höhe für das Modal-Fenster.
  * @property items Liste der darzustellenden Formularzeilen und -gruppen.
  */
@@ -18,10 +23,13 @@ export declare class FormWidget extends LitElement {
     body: string;
     cancelLabel: string;
     submitLabel: string;
+    submitAppearance: ButtonAppearance;
+    submitVariant: ButtonVariant;
+    submitState: ButtonState;
+    errorMessage: string;
     height?: string;
     items: FormItem[];
     private formValues;
-    private isSubmitting;
     private hasSlot;
     private slotForm;
     private dialogElement;
@@ -78,7 +86,7 @@ export declare class FormWidget extends LitElement {
      */
     private onSlotChange;
     /**
-     * Schließt den Dialog und feuert `form-close`.
+     * Schließt den Dialog und feuert `form-close`, sofern kein Ladevorgang aktiv ist.
      */
     private onClose;
     /**
@@ -94,11 +102,12 @@ export declare class FormWidget extends LitElement {
      */
     private onDialogCancel;
     /**
-     * Feuert `form-cancel`.
+     * Feuert `form-cancel`, sofern kein Ladevorgang aktiv ist.
      */
     private onCancel;
     /**
-     * Feuert `form-submit` mit aktuellen Feldwerten und Slot-`FormData`.
+     * Prüft die Formulargültigkeit über die Constraint Validation API und feuert `form-submit`
+     * mit aktuellen Feldwerten und Slot-`FormData`.
      */
     private onSubmit;
 }

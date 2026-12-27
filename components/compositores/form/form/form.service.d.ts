@@ -1,6 +1,22 @@
 import { TemplateResult } from 'lit';
 import { DropdownOptions, FormItem, FormResult, SliderOptions, StepperOptions } from '../../../../types/form.types';
+import { ButtonAppearance, ButtonVariant } from '../button/button.input';
 import { FormWidget } from './form.widget';
+/**
+ * Darstellungsoptionen für den Bestätigen-Button in {@link BaseFormBuilder.submit}.
+ *
+ * @property appearance Farbliche Gewichtung des Buttons (`"primary"`, `"secondary"` oder `"destructive"`).
+ * @property variant Visuelle Stilvariante des Buttons (`"full"`, `"outline"`, `"underline"` oder `"ghost"`).
+ */
+export interface SubmitButtonOptions {
+    appearance?: ButtonAppearance;
+    variant?: ButtonVariant;
+}
+/**
+ * Asynchroner Submit-Handler für {@link BaseFormBuilder.onSubmit}.
+ * Gibt bei Fehlern optional eine Fehlermeldung zurück, die per Constraint Validation API am Submit-Button angezeigt wird.
+ */
+export type FormSubmitHandler = (result: FormResult) => Promise<void | string>;
 /**
  * Verwaltet aktuell geöffnete {@link FormWidget}-Instanzen global,
  * damit jeweils nur ein Dialog aktiv im DOM liegt.
@@ -33,6 +49,9 @@ export declare abstract class BaseFormBuilder {
     protected _body: string;
     protected cancelLabel: string;
     protected submitLabel: string;
+    protected submitAppearance: ButtonAppearance;
+    protected submitVariant: ButtonVariant;
+    protected submitHandler?: FormSubmitHandler;
     protected slotContent: TemplateResult | null;
     protected modalElement: FormWidget | null;
     protected variant: "modal" | "message";
@@ -65,12 +84,21 @@ export declare abstract class BaseFormBuilder {
      */
     canceled(label?: string): this;
     /**
-     * Aktiviert den Bestätigen-Button mit Beschriftung.
+     * Aktiviert den Bestätigen-Button mit Beschriftung sowie optionaler Farbe und Stilvariante.
      *
      * @param label Beschriftung des Bestätigen-Buttons.
+     * @param options Optionale Darstellungsoptionen (`appearance`, `variant`) gemäß {@link SubmitButtonOptions}.
      * @returns Aktuelle Builder-Instanz.
      */
-    submit(label?: string): this;
+    submit(label?: string, options?: SubmitButtonOptions): this;
+    /**
+     * Hinterlegt einen asynchronen Submit-Handler, der während der Ausführung `loading` am Submit-Button
+     * anzeigt und bei Fehlern das Modal mit einer Fehlermeldung per Constraint Validation API offen hält.
+     *
+     * @param handler Asynchroner {@link FormSubmitHandler}.
+     * @returns Aktuelle Builder-Instanz.
+     */
+    onSubmit(handler: FormSubmitHandler): this;
     /**
      * Schließt das aktuell geöffnete {@link FormWidget}.
      */

@@ -1,8 +1,9 @@
 import { LitElement } from 'lit';
 /**
  * Abstrakte Basisklasse für alle Eingabekomponenten im Fallum-Designsystem.
- * Bindet die globalen Design-Variablen sowie die Icon-Styles ein und stellt gemeinsame
- * Formular-Properties wie Beschriftung, Platzhalter, Wert, Pflichtfeld- und Deaktivierungsstatus bereit.
+ * Bindet das gemeinsam genutzte Icon-Stylesheet ({@link iconStyles}) über `adoptedStyleSheets` ein
+ * und stellt gemeinsame Formular-Properties wie Beschriftung, Platzhalter, Wert, Pflichtfeld-
+ * und Deaktivierungsstatus bereit.
  *
  * @property label Barrierefreie Beschriftung des Eingabeelements (z. B. für `aria-label` und Screenreader).
  * @property placeholder Platzhaltertext, der angezeigt wird, solange noch kein Wert eingegeben wurde.
