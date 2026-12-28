@@ -1,6 +1,42 @@
 import { PropertyValues, TemplateResult } from 'lit';
 import { BaseWidget } from '../../compositores/base.widget';
 /**
+ * Kompakter Kopfbereich für den Profil-Eintrag in {@link DrawerWidget}.
+ *
+ * @property title Haupttitel (z. B. Spieler-, Nutzer- oder Transaktionsname).
+ * @property subtitle Optionaler Untertitel unterhalb des Haupttitels.
+ * @property icon Optionale FontAwesome-Icon-Klasse für eine Icon-Kachel.
+ * @property spielerId Optionale Spieler-ID; aktiviert bei Angabe (auch leerem String) das `<avatar-widget>`.
+ * @property playerName Optionaler Anzeigename für das `<avatar-widget>`.
+ */
+export interface DrawerProfile {
+    title: string;
+    subtitle?: string;
+    icon?: string;
+    spielerId?: string;
+    playerName?: string;
+}
+/**
+ * Deklarative Fußzeilen-Aktion für {@link DrawerWidget}.
+ *
+ * @property label Sichtbare Beschriftung des Buttons.
+ * @property icon Optionale FontAwesome-Icon-Klasse vor der Beschriftung.
+ * @property appearance Farbliche Gewichtung (`"primary"`, `"secondary"` oder `"destructive"`).
+ * @property variant Visuelle Variante (`"full"`, `"outline"` oder `"ghost"`).
+ * @property disabled Deaktiviert den Button bei `true`.
+ * @property dataId Optionales `data-id`-Attribut für Tests.
+ * @property onClick Klick-Handler der Aktion.
+ */
+export interface DrawerAction {
+    label: string;
+    icon?: string;
+    appearance?: "primary" | "secondary" | "destructive";
+    variant?: "full" | "outline" | "ghost";
+    disabled?: boolean;
+    dataId?: string;
+    onClick: () => void;
+}
+/**
  * Einzelner Kennzahl-Eintrag für die Stats-Zeile in {@link DrawerWidget}.
  *
  * @property label Kurze Beschriftung oberhalb des Werts.
@@ -13,12 +49,12 @@ export interface DrawerStat {
     tone?: "success" | "error" | "default";
 }
 /**
- * Einzelnes Schlüssel-Wert-Feld für das Stammdaten-Raster in {@link DrawerWidget}.
+ * Einzelnes Schlüssel-Wert-Feld für die Stammdatenliste in {@link DrawerWidget}.
  *
  * @property label Feldbezeichnung.
  * @property value Anzeigewert des Felds.
- * @property full Erstreckt das Feld über die gesamte Breite (beide Spalten).
- * @property mono Stellt den Wert in Monospace-Schrift dar (z. B. für IDs oder Referenznummern).
+ * @property full Optionale Kompatibilitätseigenschaft für volle Breite.
+ * @property mono Stellt den Wert in Monospace-Schrift dar.
  */
 export interface DrawerField {
     label: string;
@@ -30,15 +66,17 @@ export interface DrawerField {
  * Schlankes Seitenpanel (`<drawer-widget>`) auf Basis von {@link BaseWidget}.
  * Rendert auf Desktop-Ansichten (`>= 48em`) ein `<aside>`-Panel (optional angedockt und per CSS
  * größenveränderbar) und auf Mobilgeräten (`< 48em`) direkt ein {@link FormWidget} im Modal-Modus.
- * Unterstützt deklarative {@link stats}-Karten und {@link fields}-Stammdaten sowie die Slots
- * `header-end`, `profile`, Standard-Slot und `footer`.
+ * Unterstützt deklarative {@link profile}-, {@link stats}-, {@link fields}- und {@link actions}-Daten
+ * sowie die Slots `header-end`, `profile`, Standard-Slot und `footer`.
  *
  * @property open Steuert, ob der Drawer aktuell geöffnet ist.
  * @property title Titeltext in der Kopfzeile bzw. im mobilen {@link FormWidget}.
  * @property docked Bindet den Drawer ab `48em` als angedocktes Flex-Panel in `<page-layout>` ein.
  * @property resizable Erlaubt ab `48em` das horizontale Ändern der Breite per CSS `resize: horizontal`.
+ * @property profile Optionaler deklarativer Profil-Header ({@link DrawerProfile}).
  * @property stats Optionale Liste kompakter Kennzahl-Karten ({@link DrawerStat}).
- * @property fields Optionale Liste zweispaltiger Stammdaten-Felder ({@link DrawerField}).
+ * @property fields Optionale Liste vertikal gestapelter Stammdaten-Felder ({@link DrawerField}); leere Werte werden ausgeblendet.
+ * @property actions Optionale Liste deklarativer Footer-Buttons ({@link DrawerAction}).
  */
 export declare class DrawerWidget extends BaseWidget {
     static styles: import('lit').CSSResult[];
@@ -46,10 +84,13 @@ export declare class DrawerWidget extends BaseWidget {
     title: string;
     docked: boolean;
     resizable: boolean;
+    profile?: DrawerProfile;
     stats: DrawerStat[];
     fields: DrawerField[];
+    actions: DrawerAction[];
     private mediaQuery;
     private isMobile;
+    private hasFooter;
     /** Schließt den geöffneten Desktop-Drawer per `Escape`. */
     protected handleEscape(): void;
     connectedCallback(): void;
@@ -64,7 +105,10 @@ export declare class DrawerWidget extends BaseWidget {
      * @returns Das Lit-Template des Drawers.
      */
     render(): TemplateResult<1> | undefined;
+    private renderProfile;
+    private renderActions;
     private renderBodyContent;
+    private onFooterSlotChange;
     protected updated(changedProperties: PropertyValues): void;
     private handleMediaChange;
 }

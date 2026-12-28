@@ -24,6 +24,7 @@ export type TabsVariant = "header" | "container" | "bar";
  * @property variant Visuelle Variante der Tab-Leiste ({@link TabsVariant}).
  * @property tabs Liste der darzustellenden Tabs ({@link TabConfig}).
  * @property activeTab Optionale Kennung des von außen vorselektierten Tabs; wird mit dem internen Index synchronisiert.
+ * @property queryParam Optionaler URL-Query-Parameter (Attribut `query-param`, z. B. `"tab"`), über den der aktive Tab aus der URL gelesen und bei Wechsel zurückgeschrieben wird.
  * @property disabled Sperrt alle Tab-Schaltflächen sowie die Tastaturnavigation, wenn `true`.
  */
 export declare class TabSwitch extends BaseWidget {
@@ -31,14 +32,18 @@ export declare class TabSwitch extends BaseWidget {
     variant: TabsVariant;
     tabs: TabConfig[];
     activeTab?: string;
+    queryParam?: string;
     disabled: boolean;
     private activeIndex;
     /**
-     * Synchronisiert den internen `activeIndex`, sobald die Property `activeTab` von außen
-     * auf eine gültige Tab-Kennung gesetzt wird.
-     *
-     * @param changedProperties Map der vor dem Rendern geänderten Properties.
+     * Registriert Fenster-Listener für `"popstate"` und `"router-navigate"`, um Query-gesteuerte Tabs
+     * bei Browser-History- und Router-Navigationen aktuell zu halten.
      */
+    connectedCallback(): void;
+    /**
+     * Entfernt die registrierten Fenster-Listener beim Aushängen der Komponente.
+     */
+    disconnectedCallback(): void;
     willUpdate(changedProperties: PropertyValues): void;
     /**
      * Rendert die Tab-Kopfzeile mit {@link ButtonInput}-Elementen sowie alle Tab-Panels mit ihren
@@ -56,8 +61,20 @@ export declare class TabSwitch extends BaseWidget {
      */
     private handleKeydown;
     /**
-     * Aktiviert den Tab am angegebenen Index und sendet das Custom-Event `tab-change`
-     * mit dem neuen `activeIndex` nach außen.
+     * Reagiert auf History- und Router-Ereignisse und gleicht den aktiven Tab mit der URL ab.
+     */
+    private handleLocationChange;
+    /**
+     * Liest den aktiven Tab aus dem konfigurierten Query-Parameter der aktuellen URL und aktualisiert
+     * bei einem gültigen Treffer den internen `activeIndex`.
+     *
+     * @param emitEvent Sendet bei `true` und geändertem Index das Custom-Event `tab-change`.
+     * @returns `true`, wenn ein gültiger Tab in der URL gefunden wurde, sonst `false`.
+     */
+    private syncFromQuery;
+    /**
+     * Aktiviert den Tab am angegebenen Index, aktualisiert bei gesetztem `queryParam` die URL
+     * und sendet das Custom-Event `tab-change` mit `activeIndex` und `tabId` nach außen.
      *
      * @param index Nullbasierter Index des gewählten Tabs.
      */
