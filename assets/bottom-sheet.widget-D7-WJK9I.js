@@ -1,0 +1,28 @@
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{h as t,s as n,t as r}from"./lit-BzOKRm_T.js";import{a as i,l as a,r as o,s,t as c}from"./decorate-0TC8r6pi.js";import{t as l}from"./query-DOHNhzf6.js";import{n as u,t as d}from"./base.widget-DSGq0O7b.js";import{r as f,t as p}from"./if-defined-C_V-C1Ku.js";import{t as m}from"./button.input-xD2DPA16.js";import{v as h,y as g}from"./hotkey-B-ZV4ZOO.js";import{n as _,t as v}from"./hotkey-D6No-geV.js";import{n as y,t as b}from"./format-for-aria-BMyhlR0c.js";var x;function S(){return(S=e((()=>{x=`@keyframes slideUp{0%{transform:translateY(100%)}to{transform:translateY(0)}}dialog{overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;width:100%;max-width:none;height:100%;max-height:none;z-index:var(--z-modal,10000);background:0 0;border:none;margin:0;padding:0;position:fixed;inset:0;overflow-y:auto}dialog::backdrop{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);background:#0009}.dismiss-zone{scroll-snap-align:start;height:100dvh}.sheet{box-sizing:border-box;background-color:var(--color-super-raised-bg);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-xl) var(--radius-xl) 0 0;scroll-snap-align:end;border-bottom:none;flex-direction:column;max-height:90dvh;padding:0;animation:.24s cubic-bezier(0,0,.2,1) slideUp;display:flex;overflow:hidden}.sheet-handle{width:36px;height:4px;margin:var(--space-2) auto var(--space-1);background-color:var(--color-border);border-radius:var(--radius-full);flex-shrink:0}header{justify-content:space-between;align-items:center;gap:var(--space-2);padding:var(--space-2) max(var(--space-4), env(safe-area-inset-right,0px)) var(--space-3) max(var(--space-4), env(safe-area-inset-left,0px));border-bottom:var(--border-width) solid var(--color-border);flex-shrink:0;display:flex}.header-actions{align-items:center;gap:var(--space-1);flex-shrink:0;display:inline-flex}.title{text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:var(--text-base);font-weight:var(--font-semibold);color:var(--color-text-primary);margin:0;overflow:hidden}main{gap:var(--space-3);overscroll-behavior:contain;min-height:0;padding:var(--space-4) max(var(--space-4), env(safe-area-inset-right,0px)) max(var(--space-4), env(safe-area-inset-bottom,0px)) max(var(--space-4), env(safe-area-inset-left,0px));flex-direction:column;flex:auto;display:flex;overflow:hidden auto}main.has-footer{padding-bottom:var(--space-4)}footer{gap:var(--space-2);padding:var(--space-3) max(var(--space-4), env(safe-area-inset-right,0px)) max(var(--space-4), env(safe-area-inset-bottom,0px)) max(var(--space-4), env(safe-area-inset-left,0px));border-top:var(--border-width) solid var(--color-border);background-color:var(--color-super-raised-bg);flex-direction:column;flex-shrink:0;display:flex}footer:not(.has-content){display:none}dialog:focus,.sheet:focus{outline:none}@media (prefers-reduced-motion:reduce){.sheet{animation:none}}`})))()}var C;function w(){return(w=e((()=>{m(),y(),g(),_(),r(),o(),p(),u(),S(),C=class extends d{constructor(...e){super(...e),this.open=!1,this.title=``,this.hasFooter=!1,this.formatForAria=new b(this),this.close=e=>{e?.stopPropagation(),this.open&&(this.open=!1,this.dispatchEvent(new CustomEvent(`close`,{bubbles:!0,composed:!0})))},this.onFooterSlotChange=e=>{let t=e.target;this.hasFooter=t.assignedElements({flatten:!0}).length>0},this.onScrollEnd=()=>{this.dialogElement.scrollTop<2&&this.close()}}static{this.styles=[...d.styles,t(x)]}handleEscape(){this.open&&this.close()}show(){this.open=!0,this.dispatchEvent(new CustomEvent(`sheet-open`,{bubbles:!0,composed:!0}))}disconnectedCallback(){this.releaseScope?.(),this.releaseScope=void 0,this.dialogElement?.close(),super.disconnectedCallback()}render(){return n`
+      <dialog @close=${this.close} @scrollend=${this.onScrollEnd}>
+        <div class="dismiss-zone" @click=${this.close}></div>
+        <section class="sheet">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <header>
+            <div class="title"><slot name="title">${this.title}</slot></div>
+            <div class="header-actions">
+              <slot name="action"></slot>
+              <button-input
+                appearance="secondary"
+                variant="ghost"
+                size="icon"
+                @click=${this.close}
+                aria-label="Schließen"
+                aria-keyshortcuts=${f(this.formatForAria.format(`Escape`))}
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button-input>
+            </div>
+          </header>
+          <main class=${this.hasFooter?`has-footer`:``}><slot></slot></main>
+          <footer class=${this.hasFooter?`has-content`:``}>
+            <slot name="footer" @slotchange=${this.onFooterSlotChange}></slot>
+          </footer>
+        </section>
+      </dialog>
+    `}updated(e){super.updated(e),e.has(`open`)&&this.dialogElement&&(this.open&&!this.dialogElement.open?(this.releaseScope||=h().activateScope(`bottom-sheet`,{exclusive:!0}),this.dialogElement.showModal(),this.dialogElement.scrollTop=this.dialogElement.scrollHeight):!this.open&&this.dialogElement.open&&(this.releaseScope?.(),this.releaseScope=void 0,this.dialogElement.close()))}},c([s({type:Boolean,reflect:!0})],C.prototype,`open`,void 0),c([s({type:String})],C.prototype,`title`,void 0),c([l(`dialog`)],C.prototype,`dialogElement`,void 0),c([i()],C.prototype,`hasFooter`,void 0),c([v(`Escape`,{scope:`bottom-sheet`})],C.prototype,`handleEscape`,null),C=c([a(`bottom-sheet-widget`)],C)})))()}export{w as t};

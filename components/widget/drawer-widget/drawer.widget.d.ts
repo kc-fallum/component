@@ -67,12 +67,13 @@ export interface DrawerField {
 /**
  * Schlankes Seitenpanel (`<drawer-widget>`) auf Basis von {@link BaseWidget}.
  * Rendert auf Desktop-Ansichten (`>= 48em`) ein `<aside>`-Panel (optional angedockt und per CSS
- * größenveränderbar) und auf Mobilgeräten (`< 48em`) direkt ein {@link FormWidget} im Modal-Modus.
+ * größenveränderbar) und auf Mobilgeräten (`< 48em`) ein {@link BottomSheetWidget} mit fixierter
+ * Kopf- und Fußzeile.
  * Unterstützt deklarative {@link profile}-, {@link stats}-, {@link fields}- und {@link actions}-Daten
- * sowie die Slots `header-end`, `profile`, Standard-Slot und `footer`.
+ * sowie die Slots `action`, `profile`, Standard-Slot und `footer`.
  *
  * @property open Steuert, ob der Drawer aktuell geöffnet ist.
- * @property title Titeltext in der Kopfzeile bzw. im mobilen {@link FormWidget}.
+ * @property title Titeltext in der Kopfzeile bzw. im mobilen {@link BottomSheetWidget}.
  * @property docked Bindet den Drawer ab `48em` als angedocktes Flex-Panel in `<page-layout>` ein.
  * @property resizable Erlaubt ab `48em` das horizontale Ändern der Breite per CSS `resize: horizontal`.
  * @property profile Optionaler deklarativer Profil-Header ({@link DrawerProfile}).
@@ -102,11 +103,11 @@ export declare class DrawerWidget extends BaseWidget {
      */
     close: () => void;
     /**
-     * Rendert auf Mobilgeräten direkt `<form-widget>` und auf Desktop das `<aside>`-Panel.
+     * Rendert auf Mobilgeräten direkt `<bottom-sheet-widget>` und auf Desktop das `<aside>`-Panel.
      *
      * @returns Das Lit-Template des Drawers.
      */
-    render(): TemplateResult<1> | undefined;
+    render(): TemplateResult<1>;
     private renderProfile;
     private renderActions;
     private renderBodyContent;

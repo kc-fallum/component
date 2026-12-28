@@ -10,7 +10,9 @@ import { BaseWidget } from '../../compositores/base.widget';
  *
  * Unterstützte Slots:
  * - `title`: Überschreibt die Standard-Überschrift aus {@link title}.
- * - Standard-Slot: Beliebiger Hauptinhalt im Körper des Sheets.
+ * - `action`: Optionale Aktions-Buttons links neben dem Schließen-Button in der Kopfzeile.
+ * - Standard-Slot: Beliebiger Hauptinhalt im scrollbaren Körper des Sheets.
+ * - `footer`: Optionale Fußzeile, die unten über der Safe-Area angepinnt bleibt.
  *
  * Ausgelöste Ereignisse:
  * - `"sheet-open"`: Beim Öffnen über {@link show}.
@@ -24,6 +26,7 @@ export declare class BottomSheetWidget extends BaseWidget {
     open: boolean;
     title: string;
     private dialogElement;
+    private hasFooter;
     private releaseScope?;
     private readonly formatForAria;
     /** Schließt das geöffnete Bottom-Sheet per `Escape` im exklusiven Scope. */
@@ -44,12 +47,14 @@ export declare class BottomSheetWidget extends BaseWidget {
      */
     disconnectedCallback(): void;
     /**
-     * Rendert den nativen `<dialog>`-Container samt Schließ-Zone, Ziehgriff, Titel-Kopfzeile,
-     * Schließen-Schaltfläche ({@link ButtonInput}) und dem Standard-Inhaltsslot.
+     * Rendert den nativen `<dialog>`-Container als 3-Zonen-Bottom-Sheet mit Schließ-Zone, Ziehgriff,
+     * fixierter Kopfzeile (inklusive `action`-Slot und Schließen-Schaltfläche {@link ButtonInput}),
+     * scrollbarem Standard-Inhaltsslot und optionalem fixiertem `footer`-Slot.
      *
      * @returns Das Lit-HTML-Template des Bottom-Sheets.
      */
     render(): import('lit-html').TemplateResult<1>;
+    private onFooterSlotChange;
     /**
      * Synchronisiert den geöffneten Zustand des nativen `<dialog>`-Elements ({@link dialogElement})
      * mit der Eigenschaft {@link open}. Beim Öffnen wird per `showModal()` geöffnet und ans Ende
