@@ -5,7 +5,7 @@ import { LitElement } from 'lit';
  * Bietet folgende benannte Slots sowie den Standard-Slot:
  * - `sidebar` – optionale Seitenleiste
  * - `badge` – optionales Abzeichen oder Symbol links neben dem Seitentitel
- * - `header-actions` – Aktions-Schaltflächen im Kopfbereich (ab `31.25rem` Container-Breite sichtbar)
+ * - `header-actions` – Aktions-Schaltflächen im Kopfbereich (werden unter `31.25rem` Container-Breite ausgeblendet, sobald der `fab`-Slot belegt ist)
  * - `mobile-action` – kompakte Aktion rechts im Kopfbereich für schmale Ansichten unter `48rem` Container-Breite
  * - `main` – Hauptinhalt der Seite
  * - Standard-Slot – zusätzlicher Inhalt unterhalb von `main`
@@ -26,6 +26,7 @@ export declare class PageLayoutWidget extends LitElement {
     description: string;
     hideFooter: boolean;
     drawerOpen: boolean;
+    private hasFab;
     /**
      * Registriert den Listener zur Synchronisation des Öffnungszustands eines eingebetteten Drawers.
      */
@@ -53,6 +54,12 @@ export declare class PageLayoutWidget extends LitElement {
      * @param event Das empfangene `"drawer-state-change"`-CustomEvent.
      */
     private handleDrawerStateChange;
+    /**
+     * Merkt sich, ob der `fab`-Slot belegt ist, damit Header-Aktionen und FAB auf schmalen Ansichten exklusiv bleiben.
+     *
+     * @param event Das `slotchange`-Ereignis des `fab`-Slots.
+     */
+    private handleFabSlotChange;
 }
 declare global {
     interface HTMLElementTagNameMap {

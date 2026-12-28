@@ -89,10 +89,6 @@ export declare class SelectWidget extends BaseInput {
      */
     private renderDropdown;
     /**
-     * Leert die aktuelle Auswahl in {@link selected} und löst `"selection-change"` mit einem leeren Array aus.
-     */
-    private clearSelection;
-    /**
      * Fügt den übergebenen Optionswert im Mehrfachauswahl-Modus zu {@link selected} hinzu bzw. entfernt ihn
      * und sendet `"selection-change"`, oder setzt ihn im Einzelauswahl-Modus als einzigen ausgewählten Wert
      * und schließt das Menü.
