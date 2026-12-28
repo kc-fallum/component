@@ -5,10 +5,12 @@ import { BaseInput } from '../base.input';
  *
  * @property label Sichtbarer Anzeigetext der Option im Auswahlmenü.
  * @property value Eindeutiger technischer Wert, der bei Auswahl gespeichert und im Event übergeben wird.
+ * @property description Optionaler erklärender Zusatztext unterhalb des Anzeigetexts.
  */
 export interface MultiselectOption {
     label: string;
     value: string;
+    description?: string;
 }
 /**
  * Ein kompaktes Auswahl-Widget auf Basis von {@link BaseInput}.
@@ -86,6 +88,10 @@ export declare class SelectWidget extends BaseInput {
      * @returns Das gerenderte HTML-Template des Dropdown-Menüs.
      */
     private renderDropdown;
+    /**
+     * Leert die aktuelle Auswahl in {@link selected} und löst `"selection-change"` mit einem leeren Array aus.
+     */
+    private clearSelection;
     /**
      * Fügt den übergebenen Optionswert im Mehrfachauswahl-Modus zu {@link selected} hinzu bzw. entfernt ihn
      * und sendet `"selection-change"`, oder setzt ihn im Einzelauswahl-Modus als einzigen ausgewählten Wert

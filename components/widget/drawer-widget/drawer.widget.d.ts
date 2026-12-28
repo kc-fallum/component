@@ -55,13 +55,11 @@ export interface DrawerStat {
  *
  * @property label Feldbezeichnung.
  * @property value Anzeigewert des Felds.
- * @property full Optionale Kompatibilitätseigenschaft für volle Breite.
  * @property mono Stellt den Wert in Monospace-Schrift dar.
  */
 export interface DrawerField {
     label: string;
     value: string;
-    full?: boolean;
     mono?: boolean;
 }
 /**
