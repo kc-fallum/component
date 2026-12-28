@@ -63,12 +63,24 @@ export interface DrawerField {
     mono?: boolean;
 }
 /**
+ * Deklarative Vor-/Zurück-Navigation in der Kopfzeile von {@link DrawerWidget}.
+ *
+ * @property index Nullbasierter Index des aktuell angezeigten Eintrags.
+ * @property total Gesamtanzahl der Einträge in der Liste.
+ * @property onNavigate Callback beim Klick auf „Zurück“ oder „Weiter“ mit dem neuen Index.
+ */
+export interface DrawerNavigation {
+    index: number;
+    total: number;
+    onNavigate: (nextIndex: number) => void;
+}
+/**
  * Schlankes Seitenpanel (`<drawer-widget>`) auf Basis von {@link BaseWidget}.
  * Rendert auf Desktop-Ansichten (`>= 48em`) ein `<aside>`-Panel (optional angedockt und per CSS
  * größenveränderbar) und auf Mobilgeräten (`< 48em`) ein {@link BottomSheetWidget} mit fixierter
  * Kopf- und Fußzeile.
- * Unterstützt deklarative {@link profile}-, {@link stats}-, {@link fields}- und {@link actions}-Daten
- * sowie die Slots `action`, `profile`, Standard-Slot und `footer`.
+ * Unterstützt deklarative {@link profile}-, {@link stats}-, {@link fields}-, {@link actions}- und
+ * {@link navigation}-Daten sowie die Slots `action`, `profile`, Standard-Slot und `footer`.
  *
  * @property open Steuert, ob der Drawer aktuell geöffnet ist.
  * @property title Titeltext in der Kopfzeile bzw. im mobilen {@link BottomSheetWidget}.
@@ -78,6 +90,7 @@ export interface DrawerField {
  * @property stats Optionale Liste kompakter Kennzahl-Karten ({@link DrawerStat}).
  * @property fields Optionale Liste vertikal gestapelter Stammdaten-Felder ({@link DrawerField}); leere Werte werden ausgeblendet.
  * @property actions Optionale Liste deklarativer Footer-Buttons ({@link DrawerAction}).
+ * @property navigation Optionale Vor-/Zurück-Navigation in der Kopfzeile ({@link DrawerNavigation}).
  */
 export declare class DrawerWidget extends BaseWidget {
     static styles: import('lit').CSSResult[];
@@ -89,6 +102,7 @@ export declare class DrawerWidget extends BaseWidget {
     stats: DrawerStat[];
     fields: DrawerField[];
     actions: DrawerAction[];
+    navigation?: DrawerNavigation;
     private mediaQuery;
     private isMobile;
     private hasFooter;
@@ -106,6 +120,7 @@ export declare class DrawerWidget extends BaseWidget {
      * @returns Das Lit-Template des Drawers.
      */
     render(): TemplateResult<1>;
+    private renderNavigation;
     private renderProfile;
     private renderActions;
     private renderBodyContent;
