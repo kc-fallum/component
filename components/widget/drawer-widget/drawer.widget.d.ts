@@ -6,6 +6,7 @@ import { BaseWidget } from '../../compositores/base.widget';
  * @property title Haupttitel (z. B. Spieler-, Nutzer- oder Transaktionsname).
  * @property subtitle Optionaler Untertitel unterhalb des Haupttitels.
  * @property icon Optionale FontAwesome-Icon-Klasse für eine Icon-Kachel.
+ * @property iconBg Optionale Hintergrundfarbe für eine farbige Icon-Kachel (z. B. Strafentyp-Farbe).
  * @property spielerId Optionale Spieler-ID; aktiviert bei Angabe (auch leerem String) das `<avatar-widget>`.
  * @property playerName Optionaler Anzeigename für das `<avatar-widget>`.
  */
@@ -13,6 +14,7 @@ export interface DrawerProfile {
     title: string;
     subtitle?: string;
     icon?: string;
+    iconBg?: string;
     spielerId?: string;
     playerName?: string;
 }

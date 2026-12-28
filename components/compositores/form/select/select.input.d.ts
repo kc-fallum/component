@@ -12,7 +12,10 @@ export interface MultiselectOption {
 }
 /**
  * Ein kompaktes Auswahl-Widget auf Basis von {@link BaseInput}.
- * Unterstützt Einzel- und Mehrfachauswahl von {@link MultiselectOption}-Einträgen sowie eine optionale Suchleiste.
+ * Unterstützt Einzel- und Mehrfachauswahl von {@link MultiselectOption}-Einträgen, eine optionale
+ * Suchleiste sowie das Überladen des Suchbereichs über den benannten Slot `search`.
+ * Im Mehrfachauswahl-Modus wird bei jeder Änderung sofort das Ereignis `"selection-change"` ausgelöst;
+ * `"change"` folgt weiterhin erst beim Bestätigen über „Auswahl übernehmen“ bzw. direkt im Einzelmodus.
  *
  * @property options Liste aller verfügbaren Auswahloptionen vom Typ {@link MultiselectOption}.
  * @property selected Liste der aktuell ausgewählten Optionswerte (`value`).
@@ -35,14 +38,20 @@ export declare class SelectWidget extends BaseInput {
     private useBottomSheet;
     private dropdownEl?;
     /**
-     * Registriert beim Einhängen ins DOM den Media-Query-Listener für den Wechsel
-     * zwischen Desktop-Popover und mobilem Bottom-Sheet.
+     * Registriert beim Einhängen ins DOM die Listener für den Wechsel zwischen Desktop-Popover
+     * und mobilem Bottom-Sheet sowie für Klicks außerhalb des Auswahlmenüs.
      */
     connectedCallback(): void;
     /**
-     * Entfernt beim Aushängen aus dem DOM den registrierten Media-Query-Listener.
+     * Entfernt beim Aushängen aus dem DOM die registrierten Event-Listener.
      */
     disconnectedCallback(): void;
+    /**
+     * Schließt das Desktop-Popover bei Klicks außerhalb der Komponente.
+     *
+     * @param e Das auslösende Mausereignis.
+     */
+    private handleOutsideClick;
     /**
      * Aktualisiert die Darstellungsart für das Auswahlmenü bei Änderungen der Media-Query.
      *
@@ -63,15 +72,24 @@ export declare class SelectWidget extends BaseInput {
      */
     protected updated(changedProperties: PropertyValues): void;
     /**
-     * Filtert die verfügbaren {@link options} anhand der aktuellen Suchanfrage und rendert
-     * das geöffnete Dropdown inklusive optionaler Suchleiste, Optionsliste und Bestätigen-Button.
+     * Ermittelt den sichtbaren Text im geschlossenen Auswahlfeld anhand der gewählten Optionen.
      *
+     * @returns Platzhaltertext, Anzahl ausgewählter Einträge oder Beschriftung der einzelnen Option.
+     */
+    private getDisplayValue;
+    /**
+     * Filtert die verfügbaren {@link options} anhand der aktuellen Suchanfrage und rendert
+     * das geöffnete Dropdown inklusive optionaler Suchleiste (überladbar per `search`-Slot),
+     * Optionsliste und Bestätigen-Button.
+     *
+     * @param mobile Gibt an, ob das Dropdown im mobilen Bottom-Sheet gerendert wird.
      * @returns Das gerenderte HTML-Template des Dropdown-Menüs.
      */
     private renderDropdown;
     /**
-     * Fügt den übergebenen Optionswert im Mehrfachauswahl-Modus zu {@link selected} hinzu bzw. entfernt ihn,
-     * oder setzt ihn im Einzelauswahl-Modus als einzigen ausgewählten Wert und schließt das Menü.
+     * Fügt den übergebenen Optionswert im Mehrfachauswahl-Modus zu {@link selected} hinzu bzw. entfernt ihn
+     * und sendet `"selection-change"`, oder setzt ihn im Einzelauswahl-Modus als einzigen ausgewählten Wert
+     * und schließt das Menü.
      *
      * @param value Der technische Wert (`value`) der angeklickten {@link MultiselectOption}.
      */
