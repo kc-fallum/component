@@ -26,9 +26,9 @@ export declare class BottomSheetWidget extends BaseWidget {
     open: boolean;
     title: string;
     private dialogElement;
-    private hasFooter;
+    private mainElement;
+    private footerElement;
     private releaseScope?;
-    private dismissedBySwipe;
     private readonly formatForAria;
     /** Schließt das geöffnete Bottom-Sheet per `Escape` im exklusiven Scope. */
     protected handleEscape(): void;
@@ -44,7 +44,7 @@ export declare class BottomSheetWidget extends BaseWidget {
      */
     show(): void;
     /**
-     * Schließt das native `<dialog>`-Element vorsorglich, sobald die Komponente aus dem DOM entfernt wird.
+     * Schließt das native `<dialog>`-Element und gibt den Hotkey-Scope beim Entfernen aus dem DOM frei.
      */
     disconnectedCallback(): void;
     /**
@@ -59,26 +59,14 @@ export declare class BottomSheetWidget extends BaseWidget {
     /**
      * Synchronisiert den geöffneten Zustand des nativen `<dialog>`-Elements ({@link dialogElement})
      * mit der Eigenschaft {@link open}. Beim Öffnen wird Scroll-Snapping kurz pausiert, damit das Sheet
-     * ohne Sprung an den unteren Rand gesetzt und per Top-Layer-Transition eingeblendet wird.
+     * ohne Sprung am unteren Rand einrastet.
      *
      * @param changedProperties Übersicht der seit dem letzten Rendervorgang geänderten Eigenschaften.
      */
     protected updated(changedProperties: PropertyValues): void;
     /**
-     * Leitet native `cancel`-Ereignisse (z. B. `Escape`) auf {@link close} um,
-     * damit auch diese Schließpfade animiert ablaufen.
-     *
-     * @param event Das native `cancel`-Ereignis des `<dialog>`-Elements.
-     */
-    private onDialogCancel;
-    /**
-     * Schließt das `<dialog>`-Element direkt bei nativer Top-Layer-Unterstützung oder spielt die
-     * Ausblend-Transition über `data-closing` ab, bevor `close()` aufgerufen wird.
-     */
-    private closeDialogAnimated;
-    /**
      * Prüft nach Abschluss eines Scrollvorgangs, ob der Dialog ganz oben in der Schließ-Zone
-     * eingerastet ist (`scrollTop < 2`), und schließt das Sheet in diesem Fall ohne zusätzliche Ausblend-Transition.
+     * eingerastet ist (`scrollTop < 2`), und schließt das Sheet in diesem Fall über {@link close}.
      */
     private onScrollEnd;
 }

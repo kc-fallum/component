@@ -63,7 +63,7 @@ export interface DrawerField {
     mono?: boolean;
 }
 /**
- * Deklarative Vor-/Zurück-Navigation in der Kopfzeile von {@link DrawerWidget}.
+ * Deklarative Vor-/Zurück-Navigation über `<pagination-widget>` in der Fußzeile von {@link DrawerWidget}.
  *
  * @property index Nullbasierter Index des aktuell angezeigten Eintrags.
  * @property total Gesamtanzahl der Einträge in der Liste.
@@ -79,8 +79,8 @@ export interface DrawerNavigation {
  * Rendert auf Desktop-Ansichten (`>= 48em`) ein `<aside>`-Panel (optional angedockt und per CSS
  * größenveränderbar) und auf Mobilgeräten (`< 48em`) ein {@link BottomSheetWidget} mit fixierter
  * Kopf- und Fußzeile.
- * Unterstützt deklarative {@link profile}-, {@link stats}-, {@link fields}-, {@link actions}- und
- * {@link navigation}-Daten sowie die Slots `action`, `profile`, Standard-Slot und `footer`.
+ * Stellt {@link stats} und {@link fields} in {@link CardWidget}-Karten (`<card-item>`) dar und
+ * rendert eine optionale {@link navigation} über `<pagination-widget>` in der Fußzeile.
  *
  * @property open Steuert, ob der Drawer aktuell geöffnet ist.
  * @property title Titeltext in der Kopfzeile bzw. im mobilen {@link BottomSheetWidget}.
@@ -90,7 +90,7 @@ export interface DrawerNavigation {
  * @property stats Optionale Liste kompakter Kennzahl-Karten ({@link DrawerStat}).
  * @property fields Optionale Liste vertikal gestapelter Stammdaten-Felder ({@link DrawerField}); leere Werte werden ausgeblendet.
  * @property actions Optionale Liste deklarativer Footer-Buttons ({@link DrawerAction}).
- * @property navigation Optionale Vor-/Zurück-Navigation in der Kopfzeile ({@link DrawerNavigation}).
+ * @property navigation Optionale Vor-/Zurück-Navigation per `<pagination-widget>` in der Fußzeile ({@link DrawerNavigation}).
  */
 export declare class DrawerWidget extends BaseWidget {
     static styles: import('lit').CSSResult[];
