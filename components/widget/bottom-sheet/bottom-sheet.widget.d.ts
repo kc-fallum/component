@@ -4,9 +4,12 @@ import { BaseWidget } from '../../compositores/base.widget';
  * Stellt ein modales Bottom-Sheet (`<bottom-sheet-widget>`) auf Basis von {@link BaseWidget}
  * und einem nativen `<dialog>`-Element dar.
  *
- * Das Wegziehen nach unten funktioniert über CSS Scroll-Snapping: Der Dialog ist ein
- * Scroll-Container mit einer unsichtbaren Schließ-Zone oberhalb des Sheets. Rastet der
- * Scrollvorgang in dieser Zone ein, wird das Sheet automatisch geschlossen.
+ * Das Herunterziehen zum Schließen erfolgt vollständig über CSS Scroll-Snapping: Der Dialog
+ * enthält eine unsichtbare Schließ-Zone oberhalb des Sheets; rastet der Scrollvorgang dort ein,
+ * wird das Sheet ohne doppelte Ausblend-Animation geschlossen. Öffnen und Schließen animieren
+ * das `<dialog>`-Element selbst über `@starting-style`, `overlay` und
+ * `transition-behavior: allow-discrete` (mit `data-closing`-Fallback für Browser ohne
+ * vollständige Unterstützung).
  *
  * Unterstützte Slots:
  * - `title`: Überschreibt die Standard-Überschrift aus {@link title}.
@@ -16,7 +19,7 @@ import { BaseWidget } from '../../compositores/base.widget';
  *
  * Ausgelöste Ereignisse:
  * - `"sheet-open"`: Beim Öffnen über {@link show}.
- * - `"close"`: Beim Schließen über {@link close}, die Schließen-Schaltfläche, die Schließ-Zone oder Herunterziehen.
+ * - `"close"`: Beim Schließen über {@link close}, die Schließen-Schaltfläche, die Schließ-Zone, `Escape` oder Herunterziehen.
  *
  * @property open Steuert, ob das Bottom-Sheet aktuell geöffnet ist.
  * @property title Titeltext in der Kopfzeile des Sheets, falls kein eigener `title`-Slot belegt ist.
@@ -26,6 +29,7 @@ export declare class BottomSheetWidget extends BaseWidget {
     open: boolean;
     title: string;
     private dialogElement;
+    private sheetElement;
     private mainElement;
     private footerElement;
     private releaseScope?;
@@ -48,27 +52,25 @@ export declare class BottomSheetWidget extends BaseWidget {
      */
     disconnectedCallback(): void;
     /**
-     * Rendert den nativen `<dialog>`-Container als 3-Zonen-Bottom-Sheet mit Schließ-Zone, Ziehgriff,
-     * fixierter Kopfzeile (inklusive `action`-Slot und Schließen-Schaltfläche {@link ButtonInput}),
-     * scrollbarem Standard-Inhaltsslot und optionalem fixiertem `footer`-Slot.
+     * Rendert den nativen `<dialog>`-Container mit CSS-Scroll-Snap-Schließzone, Ziehgriff,
+     * Kopfzeile, scrollbarem Inhaltsslot und optionalem `footer`-Slot.
      *
      * @returns Das Lit-HTML-Template des Bottom-Sheets.
      */
     render(): import('lit-html').TemplateResult<1>;
-    private onFooterSlotChange;
     /**
      * Synchronisiert den geöffneten Zustand des nativen `<dialog>`-Elements ({@link dialogElement})
-     * mit der Eigenschaft {@link open}. Beim Öffnen wird Scroll-Snapping kurz pausiert, damit das Sheet
-     * ohne Sprung am unteren Rand einrastet.
+     * mit der Eigenschaft {@link open} und steuert Hotkey-Scope sowie Top-Layer-Ausblendung.
      *
      * @param changedProperties Übersicht der seit dem letzten Rendervorgang geänderten Eigenschaften.
      */
     protected updated(changedProperties: PropertyValues): void;
-    /**
-     * Prüft nach Abschluss eines Scrollvorgangs, ob der Dialog ganz oben in der Schließ-Zone
-     * eingerastet ist (`scrollTop < 2`), und schließt das Sheet in diesem Fall über {@link close}.
-     */
+    private openDialog;
+    private closeDialog;
+    private onDialogCancel;
+    private onNativeClose;
     private onScrollEnd;
+    private onFooterSlotChange;
 }
 declare global {
     interface HTMLElementTagNameMap {

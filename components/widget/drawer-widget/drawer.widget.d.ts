@@ -79,8 +79,9 @@ export interface DrawerNavigation {
  * Rendert auf Desktop-Ansichten (`>= 48em`) ein `<aside>`-Panel (optional angedockt und per CSS
  * größenveränderbar) und auf Mobilgeräten (`< 48em`) ein {@link BottomSheetWidget} mit fixierter
  * Kopf- und Fußzeile.
- * Stellt {@link stats} und {@link fields} in {@link CardWidget}-Karten (`<card-item>`) dar und
- * rendert eine optionale {@link navigation} über `<pagination-widget>` in der Fußzeile.
+ * Stellt {@link stats} als kompakte Kennzahlenleiste und {@link fields} als flache
+ * Stammdatenliste mit Trennlinien dar und rendert eine optionale {@link navigation} über
+ * `<pagination-widget>` in der Fußzeile.
  *
  * @property open Steuert, ob der Drawer aktuell geöffnet ist.
  * @property title Titeltext in der Kopfzeile bzw. im mobilen {@link BottomSheetWidget}.
