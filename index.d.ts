@@ -57,6 +57,7 @@ export * from './components/widget/page-layout/page-layout.widget';
 export * from './components/widget/sidebar-widget/sidebar.widget';
 export * from './components/widget/skeleton-widget/skeleton.widget';
 export * from './components/widget/tab-widget/tab-widget';
+export * from './components/widget/termin-card/termin-card.widget';
 export * from './components/widget/tool-bar/tool-bar.widget';
 export * from './components/widget/tooltip-widget/tooltip.widget';
 export * from './context/router.context';
